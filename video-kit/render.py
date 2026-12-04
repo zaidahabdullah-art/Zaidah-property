@@ -81,10 +81,10 @@ for a,b in KEEP:
     if len(seg)<(b-a)*SPF: seg=np.vstack([seg,np.zeros(((b-a)*SPF-len(seg),2),np.float32)])
     f=int(0.012*SR); r=np.linspace(0,1,f)[:,None]; seg[:f]*=r; seg[-f:]*=r[::-1]; parts.append(seg)
 aud=np.vstack(parts)
-sh=rw(KIT+'/sfx/shutter.wav'); ti=rw(KIT+'/sfx/title.wav')
+sh=rw(KIT+'/sfx/shutter.wav'); ti=rw(KIT+'/sfx/title_thock.wav')
 def mix(x,t,g):
     i=int(t*SR); j=min(len(aud),i+len(x)); aud[i:j]+=x[:j-i]*g
-for t0,t1,a,b,first,last in TITLES: mix(ti,max(0,t0-0.05),0.35)
+for t0,t1,a,b,first,last in TITLES: mix(ti,t0+0.02,0.6)
 for f,ci,a,b in OVL: mix(sh,max(0,a/FPS-0.08),0.55)
 aud=np.clip(aud,-1,1)
 w=wave.open(S+'/final_audio2.wav','wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((aud*32767).astype(np.int16).tobytes()); w.close()

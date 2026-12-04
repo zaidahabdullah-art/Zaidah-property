@@ -15,39 +15,77 @@ def _shadow(im,blur,k):
     a=im.split()[3].filter(ImageFilter.GaussianBlur(blur)).point(lambda v:int(min(255,v*k)))
     s=Image.new('RGBA',im.size,(0,0,0,0)); s.putalpha(a); return Image.alpha_composite(s,im)
 
-@functools.lru_cache(None)
-def title_sprite(l1,l2):
-    s1=106; s2=172
-    f2=ImageFont.truetype(T2F,s2*SS)
-    while f2.getlength(l2)>940*SS and s2>110: s2-=6; f2=ImageFont.truetype(T2F,s2*SS)
-    f1=ImageFont.truetype(T1F,s1*SS)
-    while f1.getlength(l1)>900*SS and s1>60: s1-=4; f1=ImageFont.truetype(T1F,s1*SS)
-    cw=W*SS; 
-    b1=f1.getbbox(l1,anchor='ls'); b2=f2.getbbox(l2,anchor='ls')
-    cap1=-b1[1]; cap2=-b2[1]
-    pad=30*SS
-    base1=pad+cap1
-    base2=base1+int(s1*0.12*SS)+cap2       # baris kedua rapat bawah baris pertama
-    ch=base2+max(b2[3],0)+pad
-    im=Image.new('RGBA',(cw,ch),(0,0,0,0)); d=ImageDraw.Draw(im)
-    d.text((cw//2,base1),l1,font=f1,fill=(255,255,255,255),anchor='ms')
-    d.text((cw//2,base2),l2,font=f2,fill=YEL+(255,),anchor='ms',stroke_width=3*SS,stroke_fill=YEL+(255,))
-    im=_shadow(im,6*SS,0.55)
-    return im.resize((cw//SS,ch//SS),Image.LANCZOS)
+T1F=FD+'Montserrat-Black.ttf'; T2F=FD+'libre-caslon-text-700.ttf'
 
-def ease(x): x=min(max(x,0),1); return 1-(1-x)**3
+def _tracked(d,cx,base,text,font,track,fill,stroke=0):
+    """draw text centred at cx with letter-spacing `track` (px, negative = rapat). Kerning kept via prefix lengths."""
+    n=len(text); total=font.getlength(text)+track*(n-1)
+    x0=cx-total/2
+    for i,ch in enumerate(text):
+        x=x0+font.getlength(text[:i])+track*i
+        d.text((x,base),ch,font=font,fill=fill,anchor='ls',stroke_width=stroke,stroke_fill=fill)
+    return total
+
+def _tw(font,text,track): return font.getlength(text)+track*(len(text)-1)
+
+@functools.lru_cache(None)
+def title_sprites(l1,l2):
+    """returns (sprite_line1, sprite_line2, y_offset_line2) — tebal & rapat."""
+    s1=112; s2=176
+    f1=ImageFont.truetype(T1F,s1*SS); tr1=-0.04*s1*SS
+    while _tw(f1,l1,tr1)>920*SS and s1>60: s1-=4; f1=ImageFont.truetype(T1F,s1*SS); tr1=-0.04*s1*SS
+    f2=ImageFont.truetype(T2F,s2*SS); tr2=-0.05*s2*SS
+    while _tw(f2,l2,tr2)>940*SS and s2>100: s2-=6; f2=ImageFont.truetype(T2F,s2*SS); tr2=-0.05*s2*SS
+    def one(text,f,tr,fill,stroke):
+        b=f.getbbox(text,anchor='ls'); pad=40*SS
+        cw=W*SS; ch=int(b[3]-b[1])+2*pad
+        im=Image.new('RGBA',(cw,ch),(0,0,0,0)); d=ImageDraw.Draw(im)
+        _tracked(d,cw/2,pad-b[1],text,f,tr,fill,stroke)
+        im=_shadow(im,6*SS,0.55)
+        return im.resize((cw//SS,ch//SS),Image.LANCZOS), (pad-b[1])/SS, (-b[1])/SS
+    i1,base1,cap1=one(l1,f1,tr1,(255,255,255,255),int(1.5*SS))
+    i2,base2,cap2=one(l2,f2,tr2,YEL+(255,),int(2*SS))
+    # baris 2 rapat: jarak antara bawah baris 1 dan atas huruf baris 2 = 6% saiz baris 1
+    gap=0.06*s1
+    y2 = base1 + gap + cap2 - base2      # top of sprite2 relative to top of sprite1
+    return i1,i2,y2
+
+def ease_out(x): x=min(max(x,0),1); return 1-(1-x)**4
+def _hblur(im,px):
+    """horizontal motion blur by averaging shifted copies."""
+    px=int(abs(px))
+    if px<2: return im
+    a=np.asarray(im).astype(np.float32); n=min(12,px); acc=np.zeros_like(a)
+    for k in range(n):
+        sh=int(round(-px/2+px*k/(n-1)))
+        acc+=np.roll(a,sh,axis=1)
+    return Image.fromarray((acc/n).astype(np.uint8),'RGBA')
+
+def _place(c,spr,x,y,alpha,blur):
+    if alpha<=0.004: return
+    im=_hblur(spr,blur)
+    if alpha<0.999:
+        im=im.copy(); im.putalpha(im.split()[3].point(lambda v:int(v*alpha)))
+    c.alpha_composite(im,(round(x),round(y)))
+
+IN_DUR=0.38; OUT_DUR=0.22; SLIDE=140; LINE2_DELAY=0.07
 def draw_title(c,t,t0,t1,l1,l2,first=False,last=False):
-    if not (t0<=t<t1): return
-    spr=title_sprite(l1,l2)
-    IN=0.25 if not first else 0.0001; OUT=0.15
-    p=ease((t-t0)/IN); q=min(max((t-(t1-OUT))/OUT,0),1) if not last else 0
-    al=p*(1-q); sc=0.92+0.08*p
-    if al<=0.003: return
-    im=spr
-    if abs(sc-1)>1e-3: im=spr.resize((round(spr.size[0]*sc),round(spr.size[1]*sc)),Image.BICUBIC)
-    if al<0.999:
-        im=im.copy(); im.putalpha(im.split()[3].point(lambda v:int(v*al)))
-    c.alpha_composite(im,(round(W/2-im.size[0]/2),round(TITLE_TOP-30*sc)))
+    """Masuk: meluncur dari kanan + motion blur + fade, berhenti licin (tiada lantunan).
+       Keluar: pudar + kabur + sedikit ke kiri."""
+    if not (t0<=t<t1+OUT_DUR): return
+    s1,s2,y2=title_sprites(l1,l2)
+    for k,(spr,yo,dl) in enumerate([(s1,0,0.0),(s2,y2,LINE2_DELAY)]):
+        lt=t-t0-dl
+        if lt<0: continue
+        p=ease_out(lt/IN_DUR)
+        dx=(1-p)*SLIDE
+        vel=SLIDE*4*(1-min(lt/IN_DUR,1))**3/IN_DUR/30   # px per frame
+        al=min(1,lt/(IN_DUR*0.5))
+        blur=vel*1.6
+        if not last and t>=t1-0.0001:
+            q=min(1,(t-t1)/OUT_DUR); qe=q*q
+            dx=-60*qe; al*= (1-q); blur=40*q
+        _place(c,spr,dx,TITLE_TOP-40+yo,al,blur)
 
 @functools.lru_cache(None)
 def cap_sprite(word):
@@ -59,16 +97,16 @@ def cap_sprite(word):
     im=_shadow(im,4*SS,0.7)
     return im.resize((cw//SS,ch//SS),Image.LANCZOS)
 
-def bounce(x):
-    # 0..1 over ~0.22s: 0.6 -> 1.12 -> 0.97 -> 1.0
-    if x>=1: return 1.0
-    return 1+ (0.6-1)*math.exp(-6*x)*math.cos(x*math.pi*2.2)
+CAP_IN=0.14
 def draw_caption(c,t,t0,word):
+    """Muncul lembut: pudar masuk + zoom kecil 0.88->1.0, ease-out, TIADA lantunan."""
     spr=cap_sprite(word)
-    x=(t-t0)/0.28
-    sc=bounce(x)
+    x=min(max((t-t0)/CAP_IN,0),1); e=1-(1-x)**3
+    sc=0.88+0.12*e; al=e
     im=spr if abs(sc-1)<1e-3 else spr.resize((max(1,round(spr.size[0]*sc)),max(1,round(spr.size[1]*sc))),Image.BICUBIC)
-    c.alpha_composite(im,(round(W/2-im.size[0]/2),round(CAP_CY-im.size[1]/2)))
+    if al<0.999:
+        im=im.copy(); im.putalpha(im.split()[3].point(lambda v:int(v*al)))
+    c.alpha_composite(im,(round(W/2-im.size[0]/2),round(CAP_CY-im.size[1]/2+(1-e)*6)))
 
 # ---------------- kilat / flash ----------------
 LW,LH=135,240

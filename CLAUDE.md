@@ -8,15 +8,20 @@ Semua kod ada dalam `video-kit/`.
 ## Gaya Aiman v2 (ikut tepat)
 
 **1. Tajuk atas kepala (motion graphic)**: 2 baris sahaja, ringkas, tak serabut.
-- Baris 1: PUTIH, Montserrat ExtraBold, ~106px, huruf besar (cth `BULANAN`).
-- Baris 2: KUNING `#F2C400`, serif Libre Caslon Text (ditebalkan stroke 3px), ~172px, rapat bawah baris 1 (cth `RM1000`).
+- Baris 1: PUTIH, **Montserrat Black (900)**, ~112px, huruf besar (cth `BULANAN`).
+- Baris 2: KUNING `#F2C400`, serif **Libre Caslon Text Bold (700)** + stroke 2px, ~176px (cth `RM1000`).
+- **TEBAL & RAPAT**: jarak huruf negatif (baris 1 −4% saiz font, baris 2 −5%), jarak antara baris kecil
+  (6% saiz baris 1). Pengguna tak mahu nampak jarak antara huruf.
 - Tengah, bahagian atas bingkai (atas kepala, top ≈ y 355 pada 1080×1920). Bayang lembut.
 - Sentiasa ada di skrin. Bertukar ikut topik (harga, keluasan, car porch, bilik, dapur, lokasi, full loan, PM).
-  Pertukaran ringkas: fade + zoom kecil 0.25s. Tajuk duduk DI ATAS transisi kilat.
+- **Animasi (ikut video contoh rakaman skrin "Ps Searching")**: MASUK = meluncur dari kanan (140px) dengan
+  motion blur mendatar + pudar masuk, ease-out licin 0.38s, TIADA lantunan; baris 2 lewat 0.07s.
+  KELUAR = pudar + kabur + sedikit ke kiri, 0.22s. Tajuk duduk DI ATAS transisi kilat.
 
 **2. Caption bawah dagu**: SATU perkataan pada satu masa, ikut suara (word timestamps Whisper).
 - Font **Bebas Neue 400** (diluluskan pengguna), putih, ~74px, bayang lembut, tengah pada y ≈ 1035.
-- Animasi **bounce** setiap perkataan baru (0.6 → ~1.1 → 1.0 dalam ~0.25s). Tak bergerak selepas tu.
+- Animasi setiap perkataan baru: **muncul lembut** (pudar + zoom kecil 0.88→1.0, ease-out 0.14s). Tak bergerak selepas tu.
+  JANGAN guna bounce/lantunan — pengguna kata nampak kartun.
 - Huruf besar. Betulkan ejaan: "teras"→TERES, "RM22 x RM65"→`22 X 65` (satu token), "kapos"→CAR PORCH,
   "Alu Gajah"→ALOR GAJAH, "besi"→BASIC, nombor harga → `RM1,000`.
 
@@ -27,7 +32,8 @@ JANGAN berterusan: overlay → kembali bercakap → overlay seterusnya. 3–4 sa
 - Transisi KELUAR: bokeh emas → bokeh putih-emas → putih → bokeh emas → hangat → putih → shot bercakap (`flash_out`).
 
 **4. Sound effect**: DUA jenis sahaja.
-- `sfx/title.wav` (whoosh lembut) setiap kali tajuk atas kepala bertukar.
+- `sfx/title_thock.wav` ("thock" pendek & lembut, dipotong dari video contoh pengguna) setiap kali tajuk
+  atas kepala masuk (bermula serentak dengan animasi masuk). (`title.wav` whoosh lama — tidak dipakai lagi.)
 - `sfx/shutter.wav` (shutter kamera) setiap kali overlay masuk.
 
 **5. Potong jeda janggal (awkward pauses)**: buang senyap > 0.4s (tinggal 0.12s setiap hujung),
