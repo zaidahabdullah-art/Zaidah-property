@@ -15,7 +15,7 @@ Semua kod ada dalam `video-kit/`.
   Pertukaran ringkas: fade + zoom kecil 0.25s. Tajuk duduk DI ATAS transisi kilat.
 
 **2. Caption bawah dagu**: SATU perkataan pada satu masa, ikut suara (word timestamps Whisper).
-- Font Bebas Neue, putih, ~74px, bayang lembut, tengah pada y ≈ 1035.
+- Font **Bebas Neue 400** (diluluskan pengguna), putih, ~74px, bayang lembut, tengah pada y ≈ 1035.
 - Animasi **bounce** setiap perkataan baru (0.6 → ~1.1 → 1.0 dalam ~0.25s). Tak bergerak selepas tu.
 - Huruf besar. Betulkan ejaan: "teras"→TERES, "RM22 x RM65"→`22 X 65` (satu token), "kapos"→CAR PORCH,
   "Alu Gajah"→ALOR GAJAH, "besi"→BASIC, nombor harga → `RM1,000`.
