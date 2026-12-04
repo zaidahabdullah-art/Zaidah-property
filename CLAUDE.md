@@ -1,0 +1,57 @@
+# Zaidah Property — panduan edit video (WAJIB baca sebelum edit video)
+
+Pengguna (ejen hartanah, penyampai "Aiman") hantar video mentah iPhone + B-roll (selalunya pautan Google Drive)
+dan mahu reel menegak siap untuk dimuat turun. **Gaya rasmi = "Gaya Aiman v2"** di bawah. Ia ditiru dari video
+contoh yang pengguna edit sendiri (tajuk "BULANAN / RM1000"). Jangan tukar gaya tanpa diminta.
+Semua kod ada dalam `video-kit/`.
+
+## Gaya Aiman v2 (ikut tepat)
+
+**1. Tajuk atas kepala (motion graphic)**: 2 baris sahaja, ringkas, tak serabut.
+- Baris 1: PUTIH, Montserrat ExtraBold, ~106px, huruf besar (cth `BULANAN`).
+- Baris 2: KUNING `#F2C400`, serif Libre Caslon Text (ditebalkan stroke 3px), ~172px, rapat bawah baris 1 (cth `RM1000`).
+- Tengah, bahagian atas bingkai (atas kepala, top ≈ y 355 pada 1080×1920). Bayang lembut.
+- Sentiasa ada di skrin. Bertukar ikut topik (harga, keluasan, car porch, bilik, dapur, lokasi, full loan, PM).
+  Pertukaran ringkas: fade + zoom kecil 0.25s. Tajuk duduk DI ATAS transisi kilat.
+
+**2. Caption bawah dagu**: SATU perkataan pada satu masa, ikut suara (word timestamps Whisper).
+- Font Bebas Neue, putih, ~74px, bayang lembut, tengah pada y ≈ 1035.
+- Animasi **bounce** setiap perkataan baru (0.6 → ~1.1 → 1.0 dalam ~0.25s). Tak bergerak selepas tu.
+- Huruf besar. Betulkan ejaan: "teras"→TERES, "RM22 x RM65"→`22 X 65` (satu token), "kapos"→CAR PORCH,
+  "Alu Gajah"→ALOR GAJAH, "besi"→BASIC, nombor harga → `RM1,000`.
+
+**3. Overlay B-roll**: letak ikut apa yang disebut (car porch, ruang tamu, bilik, dapur, tandas).
+JANGAN berterusan: overlay → kembali bercakap → overlay seterusnya. 3–4 saat setiap satu.
+- Transisi MASUK (kilat): frame hitam → kuning/hitam pepenjuru → api oren-merah → putih kekuningan → putih →
+  tint magenta-oren → tint kuning → putih → tint kuning pudar → jernih (`flash_in`, ~10 frame).
+- Transisi KELUAR: bokeh emas → bokeh putih-emas → putih → bokeh emas → hangat → putih → shot bercakap (`flash_out`).
+
+**4. Sound effect**: DUA jenis sahaja.
+- `sfx/title.wav` (whoosh lembut) setiap kali tajuk atas kepala bertukar.
+- `sfx/shutter.wav` (shutter kamera) setiap kali overlay masuk.
+
+**5. Potong jeda janggal (awkward pauses)**: buang senyap > 0.4s (tinggal 0.12s setiap hujung),
+buang perbualan belakang tabir (cakap dengan jurukamera, "okay… depan sikit") dan ulangan ayat.
+Video & audio DIPOTONG PADA FRAME YANG SAMA (audio ikut sampel = frame × 1600 @48kHz/30fps) → mesti sync.
+Pengguna sangat tegas: suara & video MESTI sama, tak boleh teregang. Sahkan tempoh video == audio.
+
+**6. Output**: MP4 H.264 1080×1920 30fps, AAC 192k, 2-pass, **≤ 80 MB** (kira bitrate ikut tempoh),
+`-movflags +faststart`. Hantar dengan SendUserFile (attach) supaya pengguna boleh muat turun, dan commit ke repo.
+
+## Aliran kerja (pipeline)
+1. Muat turun Drive: `https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t`
+   (persekitaran `video-property` membenarkan drive.google.com, drive.usercontent.google.com, huggingface).
+2. Footage iPhone ialah HDR HLG 4K → tukar ke SDR 1080×1920 30fps (skala DULU baru tonemap, lebih laju):
+   `scale=1080:1920:flags=lanczos,fps=30,zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p`
+   Utama → `work/main.mov` (audio pcm 48k), B-roll → `work/b1.mp4`… ; `work/main_audio.wav` (stereo 48k).
+3. Transkrip: `pip install faster-whisper`; `python3 video-kit/transcribe.py audio16.wav work/tr.json`
+   (large-v3, bahasa "ms", word_timestamps; beri audio sebagai numpy array — elak ralat `av`).
+   Bahagian senyap/meragukan: transkrip semula tanpa VAD untuk kenal pasti perbualan belakang tabir.
+4. `WORK=work python3 video-kit/pauses.py` → `work/keep.json` (edit `BASE` = julat sumber yang disimpan).
+5. Edit `video-kit/render.py` untuk video baru: senarai `TT` (tajuk ikut masa sumber), `OVL` (fail, saat mula
+   dalam klip, mula, tamat masa sumber), `FIX` (pembetulan ejaan), dan penapis perkataan khusus.
+   `python3 video-kit/render.py plan` untuk semak, `LIM=750 OUT=t.mov` untuk ujian pendek, kemudian penuh.
+6. Encode 2-pass ke ≤80MB. Semak bingkai (contact sheet) sebelum hantar.
+
+Font: Montserrat, Libre Caslon Text, Bebas Neue (OFL) dalam `video-kit/fonts/`.
+Persediaan: `pip install faster-whisper "opencv-python-headless<5" fonttools brotli`.
