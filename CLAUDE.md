@@ -70,6 +70,9 @@ Pengguna sangat tegas: suara & video MESTI sama, tak boleh teregang. Sahkan temp
 - `Aiman_Rumah_DurianTunggal_EDIT.mp4` — rumah teres Durian Tunggal (pause dipotong oleh Claude).
 - `Aiman_Tanah_TamanKelemak_EDIT.mp4` — tanah 10,000 kps Taman Kelemak Perdana, Alor Gajah (pengguna dah cut sendiri;
   B-roll 2 klip dron DJI, SDR, tak perlu tonemap). Konfigurasi: `video-kit/examples/tanah_taman_kelemak_render.py`.
+- `Aiman_Tanah_TamanKelemak_2_EDIT.mp4` — video kedua tanah yang sama (freehold, infra & longkang). Tiada B-roll baru
+  diberi → guna semula klip dron d1/d2 Taman Kelemak pada bahagian BERBEZA. Konfigurasi: `video-kit/examples/tanah_taman_kelemak_2_render.py`.
+- Kalau pengguna kata "masukkan overlay" tanpa beri B-roll: guna B-roll lokasi yang sama dari projek sebelum (semak transkrip lokasi dulu).
 
 Font: Montserrat, Libre Caslon Text, Bebas Neue (OFL) dalam `video-kit/fonts/`.
 Persediaan: `pip install faster-whisper "opencv-python-headless<5" fonttools brotli`.
