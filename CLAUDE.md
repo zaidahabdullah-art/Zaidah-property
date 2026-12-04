@@ -32,10 +32,11 @@ JANGAN berterusan: overlay → kembali bercakap → overlay seterusnya. 3–4 sa
   tint magenta-oren → tint kuning → putih → tint kuning pudar → jernih (`flash_in`, ~10 frame).
 - Transisi KELUAR: bokeh emas → bokeh putih-emas → putih → bokeh emas → hangat → putih → shot bercakap (`flash_out`).
 
-**4. Sound effect**: DUA jenis sahaja.
-- `sfx/title_thock.wav` ("thock" pendek & lembut, dipotong dari video contoh pengguna) setiap kali tajuk
-  atas kepala masuk (bermula serentak dengan animasi masuk). (`title.wav` whoosh lama — tidak dipakai lagi.)
-- `sfx/shutter.wav` (shutter kamera) setiap kali overlay masuk.
+**4. Sound effect**: SATU jenis sahaja — **shutter kamera** (`sfx/shutter.wav`), dipakai pada:
+- setiap kali tajuk atas kepala masuk (motion graphic),
+- setiap kali overlay MASUK, dan setiap kali overlay KELUAR.
+- Kalau dua bunyi jatuh dalam 0.4s, main satu sahaja (elak bertindih).
+(`title_thock.wav` / `title.wav` — tidak dipakai lagi, disimpan sebagai pilihan.)
 
 **5. Potong jeda janggal (awkward pauses)**: buang senyap > 0.4s (tinggal 0.12s setiap hujung),
 buang perbualan belakang tabir (cakap dengan jurukamera, "okay… depan sikit") dan ulangan ayat.
