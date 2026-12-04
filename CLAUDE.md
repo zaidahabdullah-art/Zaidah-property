@@ -21,7 +21,7 @@ Semua kod ada dalam `video-kit/`.
 
 **2. Caption bawah dagu**: SATU perkataan pada satu masa, ikut suara (word timestamps Whisper).
 - Font **Bebas Neue 400** (diluluskan pengguna), putih, ~74px, TANPA shadow, tengah pada y ≈ 1035.
-- **Ditebalkan sedikit**: stroke putih 2px (`CAP_BOLD=2` dalam gfx_style.py) — pengguna minta "bold sikit".
+- **Ditebalkan sedikit sahaja**: stroke putih 1px (`CAP_BOLD=1` dalam gfx_style.py). 2px terlalu tebal kata pengguna.
 - Animasi setiap perkataan baru: **muncul lembut** (pudar + zoom kecil 0.88→1.0, ease-out 0.14s). Tak bergerak selepas tu.
   JANGAN guna bounce/lantunan — pengguna kata nampak kartun.
 - Huruf besar. Betulkan ejaan: "teras"→TERES, "RM22 x RM65"→`22 X 65` (satu token), "kapos"→CAR PORCH,

@@ -98,7 +98,7 @@ def cap_sprite(word):
     return im.resize((cw//SS,ch//SS),Image.LANCZOS)
 
 CAP_IN=0.14
-CAP_BOLD=2   # tebalkan Bebas Neue dengan stroke putih 2px (pengguna minta bold sikit)
+CAP_BOLD=1   # tebal sedikit sahaja: stroke putih 1px (2px terlalu tebal kata pengguna)
 def draw_caption(c,t,t0,word):
     """Muncul lembut: pudar masuk + zoom kecil 0.88->1.0, ease-out, TIADA lantunan."""
     spr=cap_sprite(word)
