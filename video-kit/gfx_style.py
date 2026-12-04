@@ -93,11 +93,12 @@ def cap_sprite(word):
     bb=f.getbbox(word,anchor='ms'); pad=24*SS
     cw=int(bb[2]-bb[0])+2*pad; ch=int(bb[3]-bb[1])+2*pad
     im=Image.new('RGBA',(cw,ch),(0,0,0,0)); d=ImageDraw.Draw(im)
-    d.text((cw//2,pad-bb[1]),word,font=f,fill=(255,255,255,255),anchor='ms')
+    d.text((cw//2,pad-bb[1]),word,font=f,fill=(255,255,255,255),anchor='ms',stroke_width=CAP_BOLD*SS,stroke_fill=(255,255,255,255))
     pass  # tiada shadow
     return im.resize((cw//SS,ch//SS),Image.LANCZOS)
 
 CAP_IN=0.14
+CAP_BOLD=2   # tebalkan Bebas Neue dengan stroke putih 2px (pengguna minta bold sikit)
 def draw_caption(c,t,t0,word):
     """Muncul lembut: pudar masuk + zoom kecil 0.88->1.0, ease-out, TIADA lantunan."""
     spr=cap_sprite(word)
