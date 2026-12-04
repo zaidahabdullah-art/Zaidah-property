@@ -41,7 +41,7 @@ def title_sprites(l1,l2):
         cw=W*SS; ch=int(b[3]-b[1])+2*pad
         im=Image.new('RGBA',(cw,ch),(0,0,0,0)); d=ImageDraw.Draw(im)
         _tracked(d,cw/2,pad-b[1],text,f,tr,fill,stroke)
-        im=_shadow(im,6*SS,0.55)
+        pass  # tiada shadow (pengguna mahu belakang tulisan clear)
         return im.resize((cw//SS,ch//SS),Image.LANCZOS), (pad-b[1])/SS, (-b[1])/SS
     i1,base1,cap1=one(l1,f1,tr1,(255,255,255,255),int(1.5*SS))
     i2,base2,cap2=one(l2,f2,tr2,YEL+(255,),int(2*SS))
@@ -94,7 +94,7 @@ def cap_sprite(word):
     cw=int(bb[2]-bb[0])+2*pad; ch=int(bb[3]-bb[1])+2*pad
     im=Image.new('RGBA',(cw,ch),(0,0,0,0)); d=ImageDraw.Draw(im)
     d.text((cw//2,pad-bb[1]),word,font=f,fill=(255,255,255,255),anchor='ms')
-    im=_shadow(im,4*SS,0.7)
+    pass  # tiada shadow
     return im.resize((cw//SS,ch//SS),Image.LANCZOS)
 
 CAP_IN=0.14

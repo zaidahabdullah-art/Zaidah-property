@@ -12,14 +12,15 @@ Semua kod ada dalam `video-kit/`.
 - Baris 2: KUNING `#F2C400`, serif **Libre Caslon Text Bold (700)** + stroke 2px, ~176px (cth `RM1000`).
 - **TEBAL & RAPAT**: jarak huruf negatif (baris 1 −4% saiz font, baris 2 −5%), jarak antara baris kecil
   (6% saiz baris 1). Pengguna tak mahu nampak jarak antara huruf.
-- Tengah, bahagian atas bingkai (atas kepala, top ≈ y 355 pada 1080×1920). Bayang lembut.
+- Tengah, bahagian atas bingkai (atas kepala, top ≈ y 355 pada 1080×1920).
+- **TIADA shadow / background / kotak** di belakang tulisan (tajuk & caption) — belakang mesti clear.
 - Sentiasa ada di skrin. Bertukar ikut topik (harga, keluasan, car porch, bilik, dapur, lokasi, full loan, PM).
 - **Animasi (ikut video contoh rakaman skrin "Ps Searching")**: MASUK = meluncur dari kanan (140px) dengan
   motion blur mendatar + pudar masuk, ease-out licin 0.38s, TIADA lantunan; baris 2 lewat 0.07s.
   KELUAR = pudar + kabur + sedikit ke kiri, 0.22s. Tajuk duduk DI ATAS transisi kilat.
 
 **2. Caption bawah dagu**: SATU perkataan pada satu masa, ikut suara (word timestamps Whisper).
-- Font **Bebas Neue 400** (diluluskan pengguna), putih, ~74px, bayang lembut, tengah pada y ≈ 1035.
+- Font **Bebas Neue 400** (diluluskan pengguna), putih, ~74px, TANPA shadow, tengah pada y ≈ 1035.
 - Animasi setiap perkataan baru: **muncul lembut** (pudar + zoom kecil 0.88→1.0, ease-out 0.14s). Tak bergerak selepas tu.
   JANGAN guna bounce/lantunan — pengguna kata nampak kartun.
 - Huruf besar. Betulkan ejaan: "teras"→TERES, "RM22 x RM65"→`22 X 65` (satu token), "kapos"→CAR PORCH,
