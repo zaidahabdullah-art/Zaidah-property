@@ -67,6 +67,15 @@ json.dump({'caps':caps,'titles':TITLES,'ovl':OVL},open(S+'/plan2.json','w'),inde
 if len(sys.argv)>1: 
     for t in TITLES: print('T',round(t[0],2),round(t[1],2),t[2],'/',t[3])
     print(len(caps),'caption words; first:',caps[:8]); sys.exit()
+# ---- kedudukan caption ikut dagu (chin.json dari chin_track.py), tetap sepanjang satu perkataan ----
+CHIN_GAP=40   # px antara dagu dan atas huruf caption
+OUT2SRC=[f for a,b in KEEP for f in range(a,b)]
+CHIN=json.load(open(S+'/chin.json')) if os.path.exists(S+'/chin.json') else None
+CAP_DEFAULT=gfx_style.CAP_CY
+def cap_y(t_out):
+    if CHIN is None: return CAP_DEFAULT
+    fo=min(len(OUT2SRC)-1,int(round(t_out*FPS))); fs=min(len(CHIN)-1,OUT2SRC[fo])
+    return int(min(1150,max(960,CHIN[fs]+CHIN_GAP+28)))   # 28 = separuh tinggi huruf Bebas 74px
 # ---- audio ----
 SR=48000; SPF=SR//FPS
 def rw(p):
@@ -114,6 +123,7 @@ for fi in range(LIM):
         if fl: c.alpha_composite(fl)
     for t0,t1,a,b,first,last in TITLES: draw_title(c,t,t0,t1,a,b,first,last)
     for a,e,wd in caps:
-        if a<=t<e: draw_caption(c,t,a,wd); break
+        if a<=t<e:
+            gfx_style.CAP_CY=cap_y(a); draw_caption(c,t,a,wd); break
     p.stdin.write(c.tobytes())
 p.stdin.close(); p.wait(); print('DONE',p.returncode,flush=True)

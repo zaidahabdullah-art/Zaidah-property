@@ -62,8 +62,11 @@ Pengguna sangat tegas: suara & video MESTI sama, tak boleh teregang. Sahkan temp
    `python3 video-kit/render.py plan` untuk semak, `LIM=750 OUT=t.mov` untuk ujian pendek, kemudian penuh.
 6. Encode 2-pass ke ≤80MB. Semak bingkai (contact sheet) sebelum hantar.
    Video pendek (<60s): guna ~10 Mbps untuk kualiti terbaik (masih <80MB).
-7. Kedudukan caption ikut muka: jalankan pengesanan muka (Haar), letak caption ~60px bawah dagu.
-   `CAP_CY=995 python3 video-kit/render.py` (lalai 1035; guna lebih kecil bila penyampai berdiri jauh).
+7. **Caption MESTI bawah dagu, tak boleh kena muka** (pengguna komplen caption sampai ke muka).
+   Jalankan `python3 video-kit/chin_track.py work/main.mov work/chin.json` SEBELUM render. render.py baca
+   chin.json dan letak setiap perkataan 40px bawah dagu (`CHIN_GAP`) pada saat perkataan itu muncul (tetap,
+   tak bergerak sepanjang perkataan), dihadkan y 960–1150. Tanpa chin.json → guna CAP_CY tetap (lalai 1035).
+   Semak dengan contact sheet bahawa caption tak menyentuh dagu.
 8. Kalau pengguna kata "dah cut sendiri / tak perlu cut awkward pause": `keep.json` = `[[0, jumlah_frame]]`.
 
 ## Sejarah projek
