@@ -1,8 +1,9 @@
 import sys, json, re, os, subprocess, wave, numpy as np
-KIT=os.path.dirname(os.path.abspath(__file__))
+KIT=os.environ.get('KIT',os.path.dirname(os.path.abspath(__file__)))
 S=os.environ.get('WORK','work')  # folder kerja: main.mov, b*.mp4, main_audio.wav, tr.json, keep.json
 sys.path.insert(0,KIT)
 from gfx_style import *
+import gfx_style; gfx_style.CAP_CY=int(os.environ.get('CAP_CY',gfx_style.CAP_CY))
 FPS=30
 KEEP=[tuple(k) for k in json.load(open(S+'/keep.json'))]
 NOUT=sum(b-a for a,b in KEEP); LIM=int(os.environ.get('LIM','0')) or NOUT

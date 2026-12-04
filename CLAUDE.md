@@ -60,6 +60,15 @@ Pengguna sangat tegas: suara & video MESTI sama, tak boleh teregang. Sahkan temp
    dalam klip, mula, tamat masa sumber), `FIX` (pembetulan ejaan), dan penapis perkataan khusus.
    `python3 video-kit/render.py plan` untuk semak, `LIM=750 OUT=t.mov` untuk ujian pendek, kemudian penuh.
 6. Encode 2-pass ke ≤80MB. Semak bingkai (contact sheet) sebelum hantar.
+   Video pendek (<60s): guna ~10 Mbps untuk kualiti terbaik (masih <80MB).
+7. Kedudukan caption ikut muka: jalankan pengesanan muka (Haar), letak caption ~60px bawah dagu.
+   `CAP_CY=995 python3 video-kit/render.py` (lalai 1035; guna lebih kecil bila penyampai berdiri jauh).
+8. Kalau pengguna kata "dah cut sendiri / tak perlu cut awkward pause": `keep.json` = `[[0, jumlah_frame]]`.
+
+## Sejarah projek
+- `Aiman_Rumah_DurianTunggal_EDIT.mp4` — rumah teres Durian Tunggal (pause dipotong oleh Claude).
+- `Aiman_Tanah_TamanKelemak_EDIT.mp4` — tanah 10,000 kps Taman Kelemak Perdana, Alor Gajah (pengguna dah cut sendiri;
+  B-roll 2 klip dron DJI, SDR, tak perlu tonemap). Konfigurasi: `video-kit/examples/tanah_taman_kelemak_render.py`.
 
 Font: Montserrat, Libre Caslon Text, Bebas Neue (OFL) dalam `video-kit/fonts/`.
 Persediaan: `pip install faster-whisper "opencv-python-headless<5" fonttools brotli`.
