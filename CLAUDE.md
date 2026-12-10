@@ -131,6 +131,12 @@ Pengguna sangat tegas: suara & video MESTI sama, tak boleh teregang. Sahkan temp
   overlay ikut perkataan, bunyi smart_glass untuk tajuk & overlay. Pause: semua senyap ≥0.30s pada -26dB dipendekkan
   (tinggal 0.12s selepas perkataan, 0.08s sebelum) → 18 potongan; transkrip audio akhir disahkan lengkap.
   Konfigurasi: `video-kit/examples/rumah_bukit_beruang_v2_render.py`.
+- `Aiman_Tanah_Lendu_EDIT.mp4` — tanah 2 ekar geran individu, Lendu Melaka (dekat Taman Seri Lendu), 88s. Gaya terkini
+  (ticker + soft reveal, 10 tajuk, tiada caption). 3 klip dron DJI (SDR): d3 = kejiranan rumah banglo → masuk pada "dah ada
+  2 rumah banglo, dah ada jiran"; d1/d2 = ladang & jalan tanah → "atas ni semua tanah dia", "jalan tar 150 meter", "tanah berbukit".
+  Dibuang: ulangan perlahan "Daripada sini… 150 meter" (41–47.6s, suara rendah ~-40dB) dan "…10" tersangkut selepas "20 kaki".
+  "MC/MR" sebelum "untuk Melayu Islam" DIKEKALKAN (tak pasti). Whisper: masa mula segmen selepas senyap selalu ~0.5s terlalu awal
+  → percaya profil tenaga. Konfigurasi: `video-kit/examples/tanah_lendu_render.py` (+ `_keep.json`, `_tr.json`).
 - Kalau pengguna kata "masukkan overlay" tanpa beri B-roll: guna B-roll lokasi yang sama dari projek sebelum (semak transkrip lokasi dulu).
 
 Font: Montserrat, Libre Caslon Text, Archivo Expanded, Bebas Neue (OFL) dalam `video-kit/fonts/`.
