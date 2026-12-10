@@ -7,7 +7,12 @@ Semua kod ada dalam `video-kit/`.
 
 ## Gaya Aiman v2 (ikut tepat)
 
-**1. Tajuk atas kepala (motion graphic)**: 2 baris sahaja, ringkas, tak serabut.
+**1. Tajuk atas kepala (motion graphic)**: ringkas, tak serabut.
+- **GAYA TERKINI = gabungan no. 2 + no. 4** (pengguna pilih; `TITLE_STYLE='mix'` dalam gfx_style.py, `title_layout`):
+  - no. 4 "garis aksen" (lalai): baris 1 putih Archivo 70px dengan garis kuning kiri-kanan, baris 2 kuning Archivo 150px.
+  - no. 2 "kicker + harga besar": tulis `l2='RM1,000|SEBULAN'` → kicker kecil jarang (Montserrat Black 40px, +12%),
+    harga kuning sangat besar, perkataan kecil jarang di bawah (+35%). Guna untuk harga / gaji / bulanan.
+  - Butiran di bawah (Baris 1/Baris 2 ~84/124px) = gaya 'classic' sebelum ini (`TITLE_STYLE='classic'`).
 - **Font SAMA dengan caption** (pengguna minta, sejak video Bukit Beruang): Archivo Expanded Black, rapat −6%, tanpa stroke.
 - Baris 1: PUTIH, ~84px (`T1_SIZE`), huruf besar (cth `BUKIT BERUANG`).
 - Baris 2: KUNING `#F2C400`, ~124px (`T2_SIZE`) (cth `MELAKA`). Saiz dikecilkan automatik kalau terlalu lebar.
