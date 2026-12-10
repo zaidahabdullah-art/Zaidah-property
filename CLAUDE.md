@@ -39,7 +39,9 @@ Semua kod ada dalam `video-kit/`.
 ikon rumah, pil kuning "PM Aiman". Ditiru dari video contoh pengguna ("The Cutting Guide … link in bio").
 Ayat lalai: "Bercadang menjual rumah atau tanah? Saya sedia membantu dari proses penilaian sehingga urusan jualan".
 
-**2. Caption bawah dagu**: SATU perkataan pada satu masa, ikut suara (word timestamps Whisper).
+**2. Caption bawah dagu** — ⚠️ Dis 2026: pengguna kata "caption bawah dagu tak payah" bagi video gaya baru
+(ticker + soft reveal). Lalai sekarang = TIADA caption (`SHOW_CAPS=False`). Tanya dulu sebelum masukkan semula.
+Butiran asal caption (kalau diminta semula):: SATU perkataan pada satu masa, ikut suara (word timestamps Whisper).
 - Font **Archivo Expanded Black** (`fonts/archivo-expanded-900.ttf`, ≈ INTEGRAL-EB CapCut; pengguna pilih "no. 2"),
   putih, `CAP_SIZE=50`, **jarak huruf −6%** (`CAP_TRACK=-0.06`, pengguna pilih "C"), TANPA shadow, TANPA stroke
   (`CAP_BOLD=0`). Perkataan > 900px lebar dikecilkan automatik. (Dulu: Bebas Neue 74px + stroke 1px.)

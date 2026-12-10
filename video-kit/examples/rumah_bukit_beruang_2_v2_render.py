@@ -68,6 +68,7 @@ TT=[(0.0,'Taman Bunga Raya','Bukit Beruang','Melaka.'),
     (154.85,'Bukit Beruang','Melaka','Taman Bunga Raya.'),
     (161.27,'RM2,600','Gaji Bersih','Dah layak memiliki rumah ini.'),
     (170.86,'PM','Aiman','Aiman akan check kelayakan.')]
+SHOW_CAPS=False   # pengguna: caption bawah dagu tak payah
 CARDS=[]; TITLES=[]
 for i,(t,acc,rest,sub) in enumerate(TT):
     t0=src2out(t); t1=src2out(TT[i+1][0]) if i+1<len(TT) else DUR+5
@@ -152,7 +153,7 @@ for fi in range(LIM):
     if fi_<1: tb.putalpha(tb.split()[3].point(lambda v:int(v*fi_)))
     c.alpha_composite(tb,(0,TK.BAND_Y-TK.BH//2))
     for cd in CARDS: cd.draw(c,t)
-    for a,e,wd in caps:
+    for a,e,wd in (caps if SHOW_CAPS else []):
         if a<=t<e:
             gfx_style.CAP_CY=cap_y(a); draw_caption(c,t,a,wd); break
     p.stdin.write(c.tobytes())
