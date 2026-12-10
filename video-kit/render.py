@@ -80,7 +80,7 @@ CAP_DEFAULT=gfx_style.CAP_CY
 def cap_y(t_out):
     if CHIN is None: return CAP_DEFAULT
     fo=min(len(OUT2SRC)-1,int(round(t_out*FPS))); fs=min(len(CHIN)-1,OUT2SRC[fo])
-    return int(min(1150,max(960,CHIN[fs]+CHIN_GAP+28)))   # 28 = separuh tinggi huruf Bebas 74px
+    return int(min(1150,max(960,CHIN[fs]+CHIN_GAP+19)))   # 19 = separuh tinggi huruf Archivo 50px
 # ---- audio ----
 SR=48000; SPF=SR//FPS
 def rw(p):

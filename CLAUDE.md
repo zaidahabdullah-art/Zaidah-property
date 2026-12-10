@@ -20,8 +20,10 @@ Semua kod ada dalam `video-kit/`.
   KELUAR = pudar + kabur + sedikit ke kiri, 0.22s. Tajuk duduk DI ATAS transisi kilat.
 
 **2. Caption bawah dagu**: SATU perkataan pada satu masa, ikut suara (word timestamps Whisper).
-- Font **Bebas Neue 400** (diluluskan pengguna), putih, ~74px, TANPA shadow, tengah pada y ≈ 1035.
-- **Ditebalkan sedikit sahaja**: stroke putih 1px (`CAP_BOLD=1` dalam gfx_style.py). 2px terlalu tebal kata pengguna.
+- Font **Archivo Expanded Black** (`fonts/archivo-expanded-900.ttf`, ≈ INTEGRAL-EB CapCut; pengguna pilih "no. 2"),
+  putih, `CAP_SIZE=50`, **jarak huruf −3%** (`CAP_TRACK=-0.03`, pengguna pilih "B"), TANPA shadow, TANPA stroke
+  (`CAP_BOLD=0`). Perkataan > 900px lebar dikecilkan automatik. (Dulu: Bebas Neue 74px + stroke 1px.)
+- JANGAN render semula video lama bila pengguna cuma bincang font — tunggu arahan.
 - Animasi setiap perkataan baru: **muncul lembut** (pudar + zoom kecil 0.88→1.0, ease-out 0.14s). Tak bergerak selepas tu.
   JANGAN guna bounce/lantunan — pengguna kata nampak kartun.
 - Huruf besar. Betulkan ejaan: "teras"→TERES, "RM22 x RM65"→`22 X 65` (satu token), "kapos"→CAR PORCH,
@@ -77,5 +79,5 @@ Pengguna sangat tegas: suara & video MESTI sama, tak boleh teregang. Sahkan temp
   diberi → guna semula klip dron d1/d2 Taman Kelemak pada bahagian BERBEZA. Konfigurasi: `video-kit/examples/tanah_taman_kelemak_2_render.py`.
 - Kalau pengguna kata "masukkan overlay" tanpa beri B-roll: guna B-roll lokasi yang sama dari projek sebelum (semak transkrip lokasi dulu).
 
-Font: Montserrat, Libre Caslon Text, Bebas Neue (OFL) dalam `video-kit/fonts/`.
+Font: Montserrat, Libre Caslon Text, Archivo Expanded, Bebas Neue (OFL) dalam `video-kit/fonts/`.
 Persediaan: `pip install faster-whisper "opencv-python-headless<5" fonttools brotli`.

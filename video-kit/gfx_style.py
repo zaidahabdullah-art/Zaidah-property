@@ -1,13 +1,13 @@
 """Gaya 'Aiman v2' — tiru video contoh (BULANAN / RM1000).
 Tajuk: 2 baris, atas putih Montserrat ExtraBold, bawah kuning serif (Abhaya Libre).
-Caption: 1 perkataan, Bebas Neue putih, bounce masuk, bawah dagu.
+Caption: 1 perkataan, Archivo Expanded Black putih, rapat -3%, muncul lembut, bawah dagu.
 Transisi overlay: kilat (masuk = hitam->api->putih->magenta->putih; keluar = bokeh emas->putih)."""
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import numpy as np, functools, math
 W,H=1080,1920; SS=2
 import os
 FD=os.path.join(os.path.dirname(os.path.abspath(__file__)),'fonts')+'/'
-T1F=FD+'Montserrat-ExtraBold.ttf'; T2F=FD+'libre-caslon-text-400.ttf'; CF=FD+'bebas-neue-400.ttf'
+T1F=FD+'Montserrat-ExtraBold.ttf'; T2F=FD+'libre-caslon-text-400.ttf'; CF=FD+'archivo-expanded-900.ttf'  # caption: Archivo Expanded Black (font no. 2 pilihan pengguna)
 YEL=(242,196,0)
 TITLE_TOP=355; CAP_CY=1035
 
@@ -87,18 +87,25 @@ def draw_title(c,t,t0,t1,l1,l2,first=False,last=False):
             dx=-60*qe; al*= (1-q); blur=40*q
         _place(c,spr,dx,TITLE_TOP-40+yo,al,blur)
 
+CAP_SIZE=50     # Archivo Expanded Black
+CAP_TRACK=-0.03 # jarak huruf -3% saiz font (pilihan "B" pengguna)
+CAP_MAXW=900    # perkataan panjang dikecilkan supaya muat
 @functools.lru_cache(None)
 def cap_sprite(word):
-    s=74; f=ImageFont.truetype(CF,s*SS)
-    bb=f.getbbox(word,anchor='ms'); pad=24*SS
-    cw=int(bb[2]-bb[0])+2*pad; ch=int(bb[3]-bb[1])+2*pad
+    s=CAP_SIZE
+    while True:
+        f=ImageFont.truetype(CF,s*SS); tr=CAP_TRACK*s*SS
+        if _tw(f,word,tr)<=CAP_MAXW*SS or s<=30: break
+        s-=2
+    bb=f.getbbox(word,anchor='ls'); tw=_tw(f,word,tr); pad=24*SS
+    cw=int(tw)+2*pad; ch=int(bb[3]-bb[1])+2*pad
     im=Image.new('RGBA',(cw,ch),(0,0,0,0)); d=ImageDraw.Draw(im)
-    d.text((cw//2,pad-bb[1]),word,font=f,fill=(255,255,255,255),anchor='ms',stroke_width=CAP_BOLD*SS,stroke_fill=(255,255,255,255))
+    _tracked(d,cw/2,pad-bb[1],word,f,tr,(255,255,255,255),stroke=CAP_BOLD*SS)
     pass  # tiada shadow
     return im.resize((cw//SS,ch//SS),Image.LANCZOS)
 
 CAP_IN=0.14
-CAP_BOLD=1   # tebal sedikit sahaja: stroke putih 1px (2px terlalu tebal kata pengguna)
+CAP_BOLD=0   # Archivo Black dah cukup tebal; tiada stroke
 def draw_caption(c,t,t0,word):
     """Muncul lembut: pudar masuk + zoom kecil 0.88->1.0, ease-out, TIADA lantunan."""
     spr=cap_sprite(word)
