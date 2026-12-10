@@ -127,6 +127,10 @@ Pengguna sangat tegas: suara & video MESTI sama, tak boleh teregang. Sahkan temp
 - `Aiman_Rumah_BukitBeruang_2_v2_EDIT.mp4` — video sama diedit semula dengan GAYA TERKINI: ticker promosi + tajuk soft reveal
   kuning (`title_soft.py`, `ticker.py`), zon selamat TikTok, bunyi `smart_glass.wav` (gain 0.32) setiap tajuk masuk, tiada overlay.
   Konfigurasi: `video-kit/examples/rumah_bukit_beruang_2_v2_render.py` (TT = (masa, perkataan kuning, perkataan putih, ayat kecil)).
+- `Aiman_Rumah_BukitBeruang_v2_EDIT.mp4` — video Bukit Beruang 1 diedit semula gaya terkini (ticker + soft reveal, tiada caption),
+  overlay ikut perkataan, bunyi smart_glass untuk tajuk & overlay. Pause: semua senyap ≥0.30s pada -26dB dipendekkan
+  (tinggal 0.12s selepas perkataan, 0.08s sebelum) → 18 potongan; transkrip audio akhir disahkan lengkap.
+  Konfigurasi: `video-kit/examples/rumah_bukit_beruang_v2_render.py`.
 - Kalau pengguna kata "masukkan overlay" tanpa beri B-roll: guna B-roll lokasi yang sama dari projek sebelum (semak transkrip lokasi dulu).
 
 Font: Montserrat, Libre Caslon Text, Archivo Expanded, Bebas Neue (OFL) dalam `video-kit/fonts/`.
