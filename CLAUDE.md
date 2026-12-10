@@ -137,6 +137,10 @@ Pengguna sangat tegas: suara & video MESTI sama, tak boleh teregang. Sahkan temp
   Dibuang: ulangan perlahan "Daripada sini… 150 meter" (41–47.6s, suara rendah ~-40dB) dan "…10" tersangkut selepas "20 kaki".
   "MC/MR" sebelum "untuk Melayu Islam" DIKEKALKAN (tak pasti). Whisper: masa mula segmen selepas senyap selalu ~0.5s terlalu awal
   → percaya profil tenaga. Konfigurasi: `video-kit/examples/tanah_lendu_render.py` (+ `_keep.json`, `_tr.json`).
+- `Aiman_Tanah_Lendu_2_EDIT.mp4` — video kedua tanah Lendu (67s). Mula dari "Aiman ada sebidang tanah" (buang "Okay" sebelum).
+  Dibuang: "Adalah…" tersangkut, ulangan "Okey boleh PM Aiman dekat Lendu Melaka, Alor Gajah" (simpan versi kedua yang kemas).
+  Guna semula dron d1/d2/d3 Lendu; d3 (kejiranan) pada "dah ada 2 rumah banglo… jiran" + "perjalanan… banyak rumah".
+  Konfigurasi: `video-kit/examples/tanah_lendu_2_render.py`.
 - Kalau pengguna kata "masukkan overlay" tanpa beri B-roll: guna B-roll lokasi yang sama dari projek sebelum (semak transkrip lokasi dulu).
 
 Font: Montserrat, Libre Caslon Text, Archivo Expanded, Bebas Neue (OFL) dalam `video-kit/fonts/`.
