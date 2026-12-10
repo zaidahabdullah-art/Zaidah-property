@@ -93,6 +93,10 @@ Pengguna sangat tegas: suara & video MESTI sama, tak boleh teregang. Sahkan temp
   (rakaman dah padat, hanya ~1s). B-roll 1 klip (bilik, dapur, tandas) → 5 overlay. Tajuk & caption Archivo, bunyi click.
   Shot badan penuh → had bawah caption `CAP_MAX=1300`. Konfigurasi: `video-kit/examples/rumah_bukit_beruang_render.py`.
   Whisper halusinasi "Terima kasih kerana menonton" pada hujung senyap → buang.
+- `Aiman_Rumah_BukitBeruang_2_EDIT.mp4` — walkthrough rumah sama (luar → car porch → living → 3 bilik → dapur), 137s.
+  Tiada overlay (pengguna minta). Ulangan "Sebab apa Aiman cakap best" ×3 + salah sebut keluasan dibuang, "Siapa yang beli",
+  "Okay", ayat dapur separuh dibuang. Pause: union silencedetect -32dB + RMS < -28dB. Tajuk gaya mix (2+4), caption tetap y1290.
+  "gaji besi" = GAJI BERSIH (bukan BASIC). Konfigurasi: `video-kit/examples/rumah_bukit_beruang_2_render.py`.
 - Kalau pengguna kata "masukkan overlay" tanpa beri B-roll: guna B-roll lokasi yang sama dari projek sebelum (semak transkrip lokasi dulu).
 
 Font: Montserrat, Libre Caslon Text, Archivo Expanded, Bebas Neue (OFL) dalam `video-kit/fonts/`.
