@@ -71,6 +71,11 @@ Pengguna sangat tegas: suara & video MESTI sama, tak boleh teregang. Sahkan temp
    chin.json dan letak setiap perkataan 40px bawah dagu (`CHIN_GAP`) pada saat perkataan itu muncul (tetap,
    tak bergerak sepanjang perkataan), dihadkan y 960–1150. Tanpa chin.json → guna CAP_CY tetap (lalai 1035).
    Semak dengan contact sheet bahawa caption tak menyentuh dagu.
+   **KEMAS KINI: pengguna mahu caption STAY (tak bergerak naik-turun antara perkataan).** Guna SATU kedudukan y
+   tetap untuk seluruh video (`CAP_FIXED`), di bawah dagu paling rendah. Haar ada bacaan palsu (corak baju) →
+   jangan ambil max mentah; semak bingkai dan pilih y sendiri (Bukit Beruang: 1210).
+9. **Overlay masuk TEPAT pada perkataan yang disebut**: mula overlay ~0.25s sebelum perkataan (kilat habis bila
+   perkataan keluar), guna word timestamps. Dua overlay bersambung (tamat == mula) = potong terus tanpa kilat/bunyi.
 8. Kalau pengguna kata "dah cut sendiri / tak perlu cut awkward pause": `keep.json` = `[[0, jumlah_frame]]`.
 
 ## Sejarah projek

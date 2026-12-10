@@ -63,7 +63,13 @@ TITLES=[]
 for i,(t,a,b) in enumerate(TT):
     t0=src2out(t); t1=src2out(TT[i+1][0]) if i+1<len(TT) else DUR+1
     TITLES.append((t0,t1,a,b,i==0,i==len(TT)-1))
-OVL=[('b1.mp4',40.0,35.0,37.9),('b1.mp4',6.0,41.9,45.1),('b1.mp4',0.3,48.9,52.0),('b1.mp4',21.0,54.2,57.4),('b1.mp4',30.0,64.3,67.6)]
+# Overlay masuk TEPAT pada perkataan (mula ~0.25s sebelum perkataan supaya kilat habis bila perkataan disebut).
+# Dua entri bersambung (tamat == mula) = potong terus antara B-roll, tanpa kilat/bunyi di tengah.
+OVL=[('b1.mp4',40.0,37.15,38.05),   # "...dan 2 BILIK AIR" -> tandas
+     ('b1.mp4',6.0,38.05,41.45),    # "BILIK pertama dan bilik kedua ... luas" -> bilik
+     ('b1.mp4',0.3,45.0,48.65),     # "untuk BILIK pertama ... katil queen" -> bilik
+     ('b1.mp4',21.0,54.6,58.0),     # "ruangan DAPUR dia yang sangat luas" -> dapur
+     ('b1.mp4',30.0,64.5,67.75)]    # "ada TABLETOP juga" -> tabletop
 OVL=[(f,ci,round(src2out(a)*FPS),round(src2out(b)*FPS)) for f,ci,a,b in OVL]   # frame indices
 json.dump({'caps':caps,'titles':TITLES,'ovl':OVL},open(S+'/plan2.json','w'),indent=1)
 if len(sys.argv)>1: 
@@ -75,7 +81,17 @@ CHIN_GAP=40   # px antara dagu dan atas huruf caption
 OUT2SRC=[f for a,b in KEEP for f in range(a,b)]
 CHIN=json.load(open(S+'/chin.json')) if os.path.exists(S+'/chin.json') else None
 CAP_DEFAULT=gfx_style.CAP_CY
+# Caption TETAP satu kedudukan sepanjang video (pengguna tak mahu caption bergerak):
+# bawah paras dagu paling rendah dalam bahagian yang disimpan.
+CAP_FIXED=None
+if CHIN is not None:
+    _c=[CHIN[min(len(CHIN)-1,f)] for f in OUT2SRC]
+    CAP_FIXED=int(min(CAP_MAX+60,max(960,max(_c)+CHIN_GAP+19)))
+# Haar ada bacaan palsu (corak baju) -> max terlalu rendah. Disemak manual: dagu sebenar paling rendah ~y1150.
+CAP_FIXED=int(os.environ.get('CAP_FIXED',1210))
+print('caption y tetap =',CAP_FIXED)
 def cap_y(t_out):
+    if CAP_FIXED is not None: return CAP_FIXED
     if CHIN is None: return CAP_DEFAULT
     fo=min(len(OUT2SRC)-1,int(round(t_out*FPS))); fs=min(len(CHIN)-1,OUT2SRC[fo])
     return int(min(CAP_MAX,max(960,CHIN[fs]+CHIN_GAP+19)))   # 19 = separuh tinggi huruf Archivo 50px
@@ -94,7 +110,10 @@ def mix(x,t,g):
     i=int(t*SR); j=min(len(aud),i+len(x)); aud[i:j]+=x[:j-i]*g
 # SEMUA bunyi = click: tajuk masuk, overlay masuk, overlay keluar
 hits=[]
-for f,ci,a,b in OVL: hits+=[max(0,a/FPS-0.08), max(0,b/FPS-0.12)]   # overlay masuk & keluar
+STARTS={o[2] for o in OVL}; ENDS={o[3] for o in OVL}
+for f,ci,a,b in OVL:
+    if a not in ENDS: hits.append(max(0,a/FPS-0.08))      # overlay masuk
+    if b not in STARTS: hits.append(max(0,b/FPS-0.12))    # overlay keluar
 for t0,t1,a,b,first,last in TITLES:
     if all(abs(t0+0.02-h)>0.4 for h in hits): hits.append(t0+0.02)   # tajuk masuk (elak bertindih)
 hits.sort()
@@ -120,9 +139,9 @@ empty=Image.new('RGBA',(W,H),(0,0,0,0))
 for fi in range(LIM):
     t=fi/FPS; c=empty.copy()
     for f,ci,a,b in OVL:
-        fl=flash_in(fi-a, a) if FLASH_IN_RANGE[0]<=fi-a<=FLASH_IN_RANGE[1] else None
+        fl=flash_in(fi-a, a) if a not in ENDS and FLASH_IN_RANGE[0]<=fi-a<=FLASH_IN_RANGE[1] else None
         if fl: c.alpha_composite(fl)
-        fl=flash_out(fi-b, b) if FLASH_OUT_RANGE[0]<=fi-b<=FLASH_OUT_RANGE[1] else None
+        fl=flash_out(fi-b, b) if b not in STARTS and FLASH_OUT_RANGE[0]<=fi-b<=FLASH_OUT_RANGE[1] else None
         if fl: c.alpha_composite(fl)
     for t0,t1,a,b,first,last in TITLES: draw_title(c,t,t0,t1,a,b,first,last)
     for a,e,wd in caps:
