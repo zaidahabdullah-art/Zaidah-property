@@ -117,6 +117,9 @@ Pengguna sangat tegas: suara & video MESTI sama, tak boleh teregang. Sahkan temp
   Tiada overlay (pengguna minta). Ulangan "Sebab apa Aiman cakap best" ×3 + salah sebut keluasan dibuang, "Siapa yang beli",
   "Okay", ayat dapur separuh dibuang. Pause: union silencedetect -32dB + RMS < -28dB. Tajuk gaya mix (2+4), caption tetap y1290.
   "gaji besi" = GAJI BERSIH (bukan BASIC). Konfigurasi: `video-kit/examples/rumah_bukit_beruang_2_render.py`.
+- `Aiman_Rumah_BukitBeruang_2_v2_EDIT.mp4` — video sama diedit semula dengan GAYA TERKINI: ticker promosi + tajuk soft reveal
+  kuning (`title_soft.py`, `ticker.py`), zon selamat TikTok, bunyi `smart_glass.wav` (gain 0.32) setiap tajuk masuk, tiada overlay.
+  Konfigurasi: `video-kit/examples/rumah_bukit_beruang_2_v2_render.py` (TT = (masa, perkataan kuning, perkataan putih, ayat kecil)).
 - Kalau pengguna kata "masukkan overlay" tanpa beri B-roll: guna B-roll lokasi yang sama dari projek sebelum (semak transkrip lokasi dulu).
 
 Font: Montserrat, Libre Caslon Text, Archivo Expanded, Bebas Neue (OFL) dalam `video-kit/fonts/`.
