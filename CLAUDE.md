@@ -21,7 +21,7 @@ Semua kod ada dalam `video-kit/`.
 
 **2. Caption bawah dagu**: SATU perkataan pada satu masa, ikut suara (word timestamps Whisper).
 - Font **Archivo Expanded Black** (`fonts/archivo-expanded-900.ttf`, ≈ INTEGRAL-EB CapCut; pengguna pilih "no. 2"),
-  putih, `CAP_SIZE=50`, **jarak huruf −3%** (`CAP_TRACK=-0.03`, pengguna pilih "B"), TANPA shadow, TANPA stroke
+  putih, `CAP_SIZE=50`, **jarak huruf −6%** (`CAP_TRACK=-0.06`, pengguna pilih "C"), TANPA shadow, TANPA stroke
   (`CAP_BOLD=0`). Perkataan > 900px lebar dikecilkan automatik. (Dulu: Bebas Neue 74px + stroke 1px.)
 - JANGAN render semula video lama bila pengguna cuma bincang font — tunggu arahan.
 - Animasi setiap perkataan baru: **muncul lembut** (pudar + zoom kecil 0.88→1.0, ease-out 0.14s). Tak bergerak selepas tu.

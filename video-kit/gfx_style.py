@@ -1,6 +1,6 @@
 """Gaya 'Aiman v2' — tiru video contoh (BULANAN / RM1000).
 Tajuk: 2 baris, atas putih Montserrat ExtraBold, bawah kuning serif (Abhaya Libre).
-Caption: 1 perkataan, Archivo Expanded Black putih, rapat -3%, muncul lembut, bawah dagu.
+Caption: 1 perkataan, Archivo Expanded Black putih, rapat -6%, muncul lembut, bawah dagu.
 Transisi overlay: kilat (masuk = hitam->api->putih->magenta->putih; keluar = bokeh emas->putih)."""
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import numpy as np, functools, math
@@ -88,7 +88,7 @@ def draw_title(c,t,t0,t1,l1,l2,first=False,last=False):
         _place(c,spr,dx,TITLE_TOP-40+yo,al,blur)
 
 CAP_SIZE=50     # Archivo Expanded Black
-CAP_TRACK=-0.03 # jarak huruf -3% saiz font (pilihan "B" pengguna)
+CAP_TRACK=-0.06 # jarak huruf -6% saiz font (pilihan "C" pengguna)
 CAP_MAXW=900    # perkataan panjang dikecilkan supaya muat
 @functools.lru_cache(None)
 def cap_sprite(word):
