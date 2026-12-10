@@ -68,6 +68,11 @@ dulu shutter kamera `sfx/shutter.wav`). Tanya/ikut permintaan pengguna. Dipakai 
 buang perbualan belakang tabir (cakap dengan jurukamera, "okay… depan sikit") dan ulangan ayat.
 Video & audio DIPOTONG PADA FRAME YANG SAMA (audio ikut sampel = frame × 1600 @48kHz/30fps) → mesti sync.
 Pengguna sangat tegas: suara & video MESTI sama, tak boleh teregang. Sahkan tempoh video == audio.
+**JANGAN POTONG PERCAKAPAN (pengguna tegas, Dis 2026)**: "jaga setiap yang saya cakap, bagi saya cakap sampai habis".
+- Jangan buang ayat/frasa yang pengguna sebut kecuali jelas ulangan/salah sebut (cth JANGAN buang "siapa yang beli").
+  Kalau ragu sama ada sesuatu frasa patut dibuang — TANYA dulu.
+- Setiap titik potong: semak profil tenaga ±0.4s; hujung perkataan (bunyi 's', 'h' lembut) mesti habis —
+  hujung segmen hanya bila tenaga < -30dB. Lepas render, transkrip semula audio akhir (tanpa VAD) dan pastikan setiap ayat lengkap.
 
 **6. Output**: MP4 H.264 1080×1920 30fps, AAC 192k, 2-pass, **≤ 80 MB** (kira bitrate ikut tempoh),
 `-movflags +faststart`. Hantar dengan SendUserFile (attach) supaya pengguna boleh muat turun, dan commit ke repo.
