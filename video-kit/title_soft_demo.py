@@ -6,7 +6,7 @@ FD='/home/user/Zaidah-property/video-kit/fonts/'
 FB=FD+'plus-jakarta-sans-800.ttf'; FM=FD+'plus-jakarta-sans-500.ttf'; FS=FD+'plus-jakarta-sans-700.ttf'
 ACC=tuple(int(x) for x in sys.argv[3].split(',')) if len(sys.argv)>3 else (132,104,255)
 WH=(255,255,255); SH=(25,12,60)
-X0=70; TOPY=300; HS=96; SUBS=40; LH=float(__import__("os").environ.get("LH","0.86"))
+X0=70; TOPY=int(__import__("os").environ.get("TOPY","375")); HS=96; SUBS=40; LH=float(__import__("os").environ.get("LH","0.86"))
 def ease_back(x,k=1.25):
     x=min(max(x,0),1); x-=1; return 1+x*x*((k+1)*x+k)
 def ease(x): x=min(max(x,0),1); return 1-(1-x)**3
@@ -20,7 +20,7 @@ def word_img(w,font,size,col):
     sh=Image.new('RGBA',im.size,SH+(0,)); sh.putalpha(a)
     out=Image.new('RGBA',im.size); out.alpha_composite(sh,(0,5)); out.alpha_composite(im)
     return out,(pad-b[1])/SS,(pad-b[0])/SS,f.getlength(w)/SS,f.getlength(' ')/SS
-def layout(tokens,font,size,y0,lh,maxw=940):
+def layout(tokens,font,size,y0,lh,maxw=860):
     out=[]; x=X0; y=y0
     for w,acc in tokens:
         im,bl,lx,adv,sp=word_img(w,font,size,ACC if acc else WH)
@@ -65,7 +65,7 @@ CARDS=[Card('01',[('Rumah',True),('Teres',True),('Setingkat',False),('Intermedia
 N=int(13*FPS)
 rd=subprocess.Popen(['ffmpeg','-v','error','-ss',sys.argv[1],'-i',sys.argv[2],'-frames:v',str(N),'-f','rawvideo','-pix_fmt','rgba','-'],stdout=subprocess.PIPE)
 out=sys.argv[4] if len(sys.argv)>4 else 'soft.mp4'
-wr=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgba','-s',f'{W}x{H}','-r','30','-i','-','-vf','scale=720:1280,format=yuv420p','-c:v','libx264','-crf','19','-preset','fast',out],stdin=subprocess.PIPE)
+wr=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgba','-s',f'{W}x{H}','-r','30','-i','-','-vf',__import__('os').environ.get('VF','scale=720:1280,format=yuv420p'),'-c:v','libx264','-crf','19','-preset','fast',out],stdin=subprocess.PIPE)
 for i in range(N):
     c=Image.frombytes('RGBA',(W,H),rd.stdout.read(W*H*4))
     for cd in CARDS: cd.draw(c,i/FPS)

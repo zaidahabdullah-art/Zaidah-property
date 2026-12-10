@@ -6,7 +6,7 @@ FD='/home/user/Zaidah-property/video-kit/fonts/'
 FBI=FD+'source-serif-4-700-italic.ttf'; FI=FD+'source-serif-4-400-italic.ttf'
 PILL=tuple(int(x) for x in os.environ.get('PILL','255,204,0').split(','))
 PILLTXT=tuple(int(x) for x in os.environ.get('PILLTXT','20,20,20').split(','))
-BAND_Y=int(os.environ.get('BAND_Y',300)); BH=78; FS=36; SPEED=float(os.environ.get('SPEED',150))
+BAND_Y=int(os.environ.get('BAND_Y',285)); BH=78; FS=36; SPEED=float(os.environ.get('SPEED',150))
 BOLD='Bercadang menjual rumah atau tanah?'
 REST='Saya sedia membantu dari proses penilaian sehingga urusan jualan ·'
 PTXT=os.environ.get('PTXT','PM Aiman')

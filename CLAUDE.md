@@ -70,6 +70,12 @@ Pengguna sangat tegas: suara & video MESTI sama, tak boleh teregang. Sahkan temp
 **6. Output**: MP4 H.264 1080×1920 30fps, AAC 192k, 2-pass, **≤ 80 MB** (kira bitrate ikut tempoh),
 `-movflags +faststart`. Hantar dengan SendUserFile (attach) supaya pengguna boleh muat turun, dan commit ke repo.
 
+**7. ZON SELAMAT TIKTOK (WAJIB, pengguna minta)** — 1080×1920:
+- Elak: atas y<200 (tab Following/For You), kanan x>940 pada y 700–1650 (butang like/komen/share),
+  bawah y>1470 (nama, caption TikTok, lagu). Semua teks penting dalam kotak x 60–940, y 200–1470.
+- Ticker y≈285 (247–324), tajuk soft reveal pil y≈375, lebar maks 860px dari x=70, caption `CAP_MAXW=760` & y ≤ 1350.
+- Semak dengan gambar overlay zon selamat sebelum hantar.
+
 ## Aliran kerja (pipeline)
 1. Muat turun Drive: `https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t`
    (persekitaran `video-property` membenarkan drive.google.com, drive.usercontent.google.com, huggingface).

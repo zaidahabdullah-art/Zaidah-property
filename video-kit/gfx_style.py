@@ -136,7 +136,7 @@ def draw_title(c,t,t0,t1,l1,l2,first=False,last=False):
 
 CAP_SIZE=50     # Archivo Expanded Black
 CAP_TRACK=-0.06 # jarak huruf -6% saiz font (pilihan "C" pengguna)
-CAP_MAXW=900    # perkataan panjang dikecilkan supaya muat
+CAP_MAXW=760    # zon selamat TikTok: caption tak masuk lajur butang kanan (x>940)
 @functools.lru_cache(None)
 def cap_sprite(word):
     s=CAP_SIZE
