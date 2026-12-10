@@ -8,6 +8,15 @@ Semua kod ada dalam `video-kit/`.
 ## Gaya Aiman v2 (ikut tepat)
 
 **1. Tajuk atas kepala (motion graphic)**: ringkas, tak serabut.
+- **GAYA PILIHAN TERKINI (Dis 2026) = "SOFT REVEAL" KUNING** — ditiru dari video contoh pengguna (`export_…mov`, tag "• 01"
+  + "2 Dimensi Motion Graphics"). Kod rujukan: `video-kit/title_soft_demo.py` (belum disepadukan ke render.py).
+  - Rata kiri (x=70), atas (pil y≈300). Pil putih kecil "• 01/02/03…" (titik & nombor warna aksen), nombor ikut topik.
+  - Tajuk besar Plus Jakarta Sans 800, 96px; perkataan penting KUNING (255,204,0), lain PUTIH. Jarak baris RAPAT
+    `LH=0.86` × saiz (pengguna minta rapat). Ayat kecil di bawah: Plus Jakarta Sans 500, 40px, putih.
+  - Animasi: setiap perkataan naik dari bawah 36px + kabur→tajam + pudar masuk, 0.32s, ease-back kecil, sela 0.16s;
+    ayat kecil perkataan demi perkataan (sela 0.09s). Keluar: kabur + pudar 0.3s.
+  - Bayang lembut gelap-ungu (blur 12, 75%) di bawah tulisan supaya jelas atas latar cerah (gaya ini MEMANG ada bayang).
+- Gaya-gaya di bawah (mix 2+4, classic) = sebelum ini, simpan sebagai pilihan.
 - **GAYA TERKINI = gabungan no. 2 + no. 4** (pengguna pilih; `TITLE_STYLE='mix'` dalam gfx_style.py, `title_layout`):
   - no. 4 "garis aksen" (lalai): baris 1 putih Archivo 70px dengan garis kuning kiri-kanan, baris 2 kuning Archivo 150px.
   - no. 2 "kicker + harga besar": tulis `l2='RM1,000|SEBULAN'` → kicker kecil jarang (Montserrat Black 40px, +12%),
