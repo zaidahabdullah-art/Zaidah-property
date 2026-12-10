@@ -7,7 +7,7 @@ import numpy as np, functools, math
 W,H=1080,1920; SS=2
 import os
 FD=os.path.join(os.path.dirname(os.path.abspath(__file__)),'fonts')+'/'
-T1F=FD+'Montserrat-ExtraBold.ttf'; T2F=FD+'libre-caslon-text-400.ttf'; CF=FD+'archivo-expanded-900.ttf'  # caption: Archivo Expanded Black (font no. 2 pilihan pengguna)
+CF=FD+'archivo-expanded-900.ttf'  # caption: Archivo Expanded Black (font no. 2 pilihan pengguna)
 YEL=(242,196,0)
 TITLE_TOP=355; CAP_CY=1035
 
@@ -15,7 +15,6 @@ def _shadow(im,blur,k):
     a=im.split()[3].filter(ImageFilter.GaussianBlur(blur)).point(lambda v:int(min(255,v*k)))
     s=Image.new('RGBA',im.size,(0,0,0,0)); s.putalpha(a); return Image.alpha_composite(s,im)
 
-T1F=FD+'Montserrat-Black.ttf'; T2F=FD+'libre-caslon-text-700.ttf'
 
 def _tracked(d,cx,base,text,font,track,fill,stroke=0):
     """draw text centred at cx with letter-spacing `track` (px, negative = rapat). Kerning kept via prefix lengths."""
@@ -28,14 +27,19 @@ def _tracked(d,cx,base,text,font,track,fill,stroke=0):
 
 def _tw(font,text,track): return font.getlength(text)+track*(len(text)-1)
 
+# Tajuk: font, saiz & kerapatan boleh ditetapkan. Lalai (sejak video Bukit Beruang) = SAMA font dengan caption
+# (Archivo Expanded Black, rapat -6%). Gaya lama: T1F=Montserrat-Black 112/-4%, T2F=libre-caslon-700 176/-5%.
+T1F=CF; T2F=CF
+T1_SIZE=84; T2_SIZE=124; T1_TRACK=-0.06; T2_TRACK=-0.06; T1_STROKE=0; T2_STROKE=0
+T1_MAXW=920; T2_MAXW=960
 @functools.lru_cache(None)
 def title_sprites(l1,l2):
     """returns (sprite_line1, sprite_line2, y_offset_line2) — tebal & rapat."""
-    s1=112; s2=176
-    f1=ImageFont.truetype(T1F,s1*SS); tr1=-0.04*s1*SS
-    while _tw(f1,l1,tr1)>920*SS and s1>60: s1-=4; f1=ImageFont.truetype(T1F,s1*SS); tr1=-0.04*s1*SS
-    f2=ImageFont.truetype(T2F,s2*SS); tr2=-0.05*s2*SS
-    while _tw(f2,l2,tr2)>940*SS and s2>100: s2-=6; f2=ImageFont.truetype(T2F,s2*SS); tr2=-0.05*s2*SS
+    s1=T1_SIZE; s2=T2_SIZE
+    f1=ImageFont.truetype(T1F,s1*SS); tr1=T1_TRACK*s1*SS
+    while _tw(f1,l1,tr1)>T1_MAXW*SS and s1>40: s1-=2; f1=ImageFont.truetype(T1F,s1*SS); tr1=T1_TRACK*s1*SS
+    f2=ImageFont.truetype(T2F,s2*SS); tr2=T2_TRACK*s2*SS
+    while _tw(f2,l2,tr2)>T2_MAXW*SS and s2>50: s2-=2; f2=ImageFont.truetype(T2F,s2*SS); tr2=T2_TRACK*s2*SS
     def one(text,f,tr,fill,stroke):
         b=f.getbbox(text,anchor='ls'); pad=40*SS
         cw=W*SS; ch=int(b[3]-b[1])+2*pad
@@ -43,8 +47,8 @@ def title_sprites(l1,l2):
         _tracked(d,cw/2,pad-b[1],text,f,tr,fill,stroke)
         pass  # tiada shadow (pengguna mahu belakang tulisan clear)
         return im.resize((cw//SS,ch//SS),Image.LANCZOS), (pad-b[1])/SS, (-b[1])/SS
-    i1,base1,cap1=one(l1,f1,tr1,(255,255,255,255),int(1.5*SS))
-    i2,base2,cap2=one(l2,f2,tr2,YEL+(255,),int(2*SS))
+    i1,base1,cap1=one(l1,f1,tr1,(255,255,255,255),int(T1_STROKE*SS))
+    i2,base2,cap2=one(l2,f2,tr2,YEL+(255,),int(T2_STROKE*SS))
     # baris 2 rapat: jarak antara bawah baris 1 dan atas huruf baris 2 = 6% saiz baris 1
     gap=0.06*s1
     y2 = base1 + gap + cap2 - base2      # top of sprite2 relative to top of sprite1

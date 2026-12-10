@@ -8,10 +8,11 @@ Semua kod ada dalam `video-kit/`.
 ## Gaya Aiman v2 (ikut tepat)
 
 **1. Tajuk atas kepala (motion graphic)**: 2 baris sahaja, ringkas, tak serabut.
-- Baris 1: PUTIH, **Montserrat Black (900)**, ~112px, huruf besar (cth `BULANAN`).
-- Baris 2: KUNING `#F2C400`, serif **Libre Caslon Text Bold (700)** + stroke 2px, ~176px (cth `RM1000`).
-- **TEBAL & RAPAT**: jarak huruf negatif (baris 1 −4% saiz font, baris 2 −5%), jarak antara baris kecil
-  (6% saiz baris 1). Pengguna tak mahu nampak jarak antara huruf.
+- **Font SAMA dengan caption** (pengguna minta, sejak video Bukit Beruang): Archivo Expanded Black, rapat −6%, tanpa stroke.
+- Baris 1: PUTIH, ~84px (`T1_SIZE`), huruf besar (cth `BUKIT BERUANG`).
+- Baris 2: KUNING `#F2C400`, ~124px (`T2_SIZE`) (cth `MELAKA`). Saiz dikecilkan automatik kalau terlalu lebar.
+- Jarak antara baris kecil (6% saiz baris 1). Semua tetapan di atas `title_sprites` dalam gfx_style.py.
+  (Gaya lama: baris 1 Montserrat Black 112px −4%, baris 2 Libre Caslon Text Bold 176px −5% + stroke 2px.)
 - Tengah, bahagian atas bingkai (atas kepala, top ≈ y 355 pada 1080×1920).
 - **TIADA shadow / background / kotak** di belakang tulisan (tajuk & caption) — belakang mesti clear.
 - Sentiasa ada di skrin. Bertukar ikut topik (harga, keluasan, car porch, bilik, dapur, lokasi, full loan, PM).
@@ -35,7 +36,8 @@ JANGAN berterusan: overlay → kembali bercakap → overlay seterusnya. 3–4 sa
   tint magenta-oren → tint kuning → putih → tint kuning pudar → jernih (`flash_in`, ~10 frame).
 - Transisi KELUAR: bokeh emas → bokeh putih-emas → putih → bokeh emas → hangat → putih → shot bercakap (`flash_out`).
 
-**4. Sound effect**: SATU jenis sahaja — **shutter kamera** (`sfx/shutter.wav`), dipakai pada:
+**4. Sound effect**: SATU jenis sahaja — kini **click** (`sfx/click.wav`, pengguna minta sejak video Bukit Beruang;
+dulu shutter kamera `sfx/shutter.wav`). Tanya/ikut permintaan pengguna. Dipakai pada:
 - setiap kali tajuk atas kepala masuk (motion graphic),
 - setiap kali overlay MASUK, dan setiap kali overlay KELUAR.
 - Kalau dua bunyi jatuh dalam 0.4s, main satu sahaja (elak bertindih).
@@ -77,6 +79,10 @@ Pengguna sangat tegas: suara & video MESTI sama, tak boleh teregang. Sahkan temp
   B-roll 2 klip dron DJI, SDR, tak perlu tonemap). Konfigurasi: `video-kit/examples/tanah_taman_kelemak_render.py`.
 - `Aiman_Tanah_TamanKelemak_2_EDIT.mp4` — video kedua tanah yang sama (freehold, infra & longkang). Tiada B-roll baru
   diberi → guna semula klip dron d1/d2 Taman Kelemak pada bahagian BERBEZA. Konfigurasi: `video-kit/examples/tanah_taman_kelemak_2_render.py`.
+- `Aiman_Rumah_BukitBeruang_EDIT.mp4` — rumah teres setingkat Taman Bunga Raya, Bukit Beruang, Melaka. Pause dipotong
+  (rakaman dah padat, hanya ~1s). B-roll 1 klip (bilik, dapur, tandas) → 5 overlay. Tajuk & caption Archivo, bunyi click.
+  Shot badan penuh → had bawah caption `CAP_MAX=1300`. Konfigurasi: `video-kit/examples/rumah_bukit_beruang_render.py`.
+  Whisper halusinasi "Terima kasih kerana menonton" pada hujung senyap → buang.
 - Kalau pengguna kata "masukkan overlay" tanpa beri B-roll: guna B-roll lokasi yang sama dari projek sebelum (semak transkrip lokasi dulu).
 
 Font: Montserrat, Libre Caslon Text, Archivo Expanded, Bebas Neue (OFL) dalam `video-kit/fonts/`.

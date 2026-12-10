@@ -41,3 +41,15 @@ ti=wh*0.6+sp
 ti/=np.abs(ti).max(); ti*=0.7
 save(sys.argv[1]+'/title.wav',ti)
 print('ok')
+
+# --- click: klik ringkas & tajam (macam klik tetikus / UI "click") — pilihan pengguna untuk video rumah Bukit Beruang
+n=int(SR*0.12); t=np.arange(n)/SR
+nz=rng.standard_normal(n); hpn=nz-lp(nz,0.35)
+ck=hpn*np.exp(-t/0.0025)*0.9
+ck+=np.sin(2*np.pi*4200*t)*np.exp(-t/0.004)*0.5
+ck+=np.sin(2*np.pi*1900*t)*np.exp(-t/0.006)*0.45
+ck+=np.sin(2*np.pi*190*t)*np.exp(-t/0.012)*0.35
+o=int(SR*0.018); ck[o:]+= (hpn[:n-o]*np.exp(-t[:n-o]/0.0018)*0.35)   # 'tik' kedua kecil (release)
+ck=ck/np.abs(ck).max()*0.85
+save(sys.argv[1]+'/click.wav',ck)
+print('click ok')
