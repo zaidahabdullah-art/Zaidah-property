@@ -34,6 +34,11 @@ Semua kod ada dalam `video-kit/`.
   motion blur mendatar + pudar masuk, ease-out licin 0.38s, TIADA lantunan; baris 2 lewat 0.07s.
   KELUAR = pudar + kabur + sedikit ke kiri, 0.22s. Tajuk duduk DI ATAS transisi kilat.
 
+**1b. Ticker promosi (pilihan, bila pengguna minta)**: `video-kit/ticker.py` — jalur gelap 42% lutsinar penuh lebar
+(y≈300, tinggi 78px), teks bergerak kanan→kiri 150px/s, serif condong Source Serif 4 (tebal untuk soalan, biasa untuk ayat),
+ikon rumah, pil kuning "PM Aiman". Ditiru dari video contoh pengguna ("The Cutting Guide … link in bio").
+Ayat lalai: "Bercadang menjual rumah atau tanah? Saya sedia membantu dari proses penilaian sehingga urusan jualan".
+
 **2. Caption bawah dagu**: SATU perkataan pada satu masa, ikut suara (word timestamps Whisper).
 - Font **Archivo Expanded Black** (`fonts/archivo-expanded-900.ttf`, ≈ INTEGRAL-EB CapCut; pengguna pilih "no. 2"),
   putih, `CAP_SIZE=50`, **jarak huruf −6%** (`CAP_TRACK=-0.06`, pengguna pilih "C"), TANPA shadow, TANPA stroke
