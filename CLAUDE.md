@@ -57,7 +57,9 @@ JANGAN berterusan: overlay → kembali bercakap → overlay seterusnya. 3–4 sa
   tint magenta-oren → tint kuning → putih → tint kuning pudar → jernih (`flash_in`, ~10 frame).
 - Transisi KELUAR: bokeh emas → bokeh putih-emas → putih → bokeh emas → hangat → putih → shot bercakap (`flash_out`).
 
-**4. Sound effect**: SATU jenis sahaja — kini **click** (`sfx/click.wav`, pengguna minta sejak video Bukit Beruang;
+**4. Sound effect**: ⚠️ Dis 2026 (video Chinchin): pengguna TAK MAHU bunyi pada tajuk motion graphic — bunyi HANYA pada
+overlay (masuk & keluar), `smart_glass.wav` gain 0.32. Lalai sekarang ikut ini.
+Asal: SATU jenis sahaja — kini **click** (`sfx/click.wav`, pengguna minta sejak video Bukit Beruang;
 dulu shutter kamera `sfx/shutter.wav`). Tanya/ikut permintaan pengguna. Dipakai pada:
 - setiap kali tajuk atas kepala masuk (motion graphic),
 - setiap kali overlay MASUK, dan setiap kali overlay KELUAR.
@@ -141,6 +143,11 @@ Pengguna sangat tegas: suara & video MESTI sama, tak boleh teregang. Sahkan temp
   Dibuang: "Adalah…" tersangkut, ulangan "Okey boleh PM Aiman dekat Lendu Melaka, Alor Gajah" (simpan versi kedua yang kemas).
   Guna semula dron d1/d2/d3 Lendu; d3 (kejiranan) pada "dah ada 2 rumah banglo… jiran" + "perjalanan… banyak rumah".
   Konfigurasi: `video-kit/examples/tanah_lendu_2_render.py`.
+- `Aiman_Tanah_Chinchin_EDIT.mp4` — tanah lot (tinggal 1 dari 4 lot) Chinchin, Jasin, Melaka, 6,092 kps, RM120,000, 57s.
+  Bunyi HANYA pada overlay (tiada bunyi tajuk). Pengguna beri GAMBAR pelan lot 1–4 → dijadikan klip zoom perlahan atas latar
+  kabur (`plan.mp4`, 6s) masuk pada "dulu ada 4 lot". B-roll f2/f3 = dron dengan teks terbenam (Chinchin Jasin / RM120,000 Net).
+  Dibuang: belakang tabir "ok takpe cakap je" + "keluasan 6,092" pertama (diulang selepas longkang), penutup diulang "Dan siapa…".
+  Hingar latar tinggi (~-38dB) → ambang senyap -28dB. Konfigurasi: `video-kit/examples/tanah_chinchin_render.py`.
 - Kalau pengguna kata "masukkan overlay" tanpa beri B-roll: guna B-roll lokasi yang sama dari projek sebelum (semak transkrip lokasi dulu).
 
 Font: Montserrat, Libre Caslon Text, Archivo Expanded, Bebas Neue (OFL) dalam `video-kit/fonts/`.
