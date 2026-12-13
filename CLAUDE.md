@@ -148,6 +148,10 @@ Pengguna sangat tegas: suara & video MESTI sama, tak boleh teregang. Sahkan temp
   kabur (`plan.mp4`, 6s) masuk pada "dulu ada 4 lot". B-roll f2/f3 = dron dengan teks terbenam (Chinchin Jasin / RM120,000 Net).
   Dibuang: belakang tabir "ok takpe cakap je" + "keluasan 6,092" pertama (diulang selepas longkang), penutup diulang "Dan siapa…".
   Hingar latar tinggi (~-38dB) → ambang senyap -28dB. Konfigurasi: `video-kit/examples/tanah_chinchin_render.py`.
+- `Aiman_Tanah_Chinchin_2_EDIT.mp4` — video kedua tanah Chinchin (52s). Buang kiraan "1, 2, 3" + "Tanah geran individu" pertama
+  (diulang penuh). Gambar pelan lot di TENGAH video (pengguna minta) pada "hanya tinggal 1 lot sahaja". Bahagian loan
+  ("boleh buat loan LPPSA dan bank… untuk LPPSA dan loan bank boleh buat loan") DIKEKALKAN penuh (tak pasti ulangan/maksud).
+  Guna semula f2/f3/plan.mp4 Chinchin. Konfigurasi: `video-kit/examples/tanah_chinchin_2_render.py`.
 - Kalau pengguna kata "masukkan overlay" tanpa beri B-roll: guna B-roll lokasi yang sama dari projek sebelum (semak transkrip lokasi dulu).
 
 Font: Montserrat, Libre Caslon Text, Archivo Expanded, Bebas Neue (OFL) dalam `video-kit/fonts/`.
