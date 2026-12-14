@@ -158,6 +158,10 @@ Pengguna sangat tegas: suara & video MESTI sama, tak boleh teregang. Sahkan temp
   Dibuang: "Terima kasih…" halusinasi dalam senyap 16–22s, "mencari tanah dekat Melimau, Melimau mana bu?" + jawapan jurukamera
   (simpan "mencari tanah dekat Kampung Simpang Melimau"). Konfigurasi: `video-kit/examples/tanah_simpang_melimau_render.py`.
   Nota: "MCL" yang Whisper dengar dalam video tanah Melaka = Melaka Customary Land (betul, bukan salah sebut).
+- `Aiman_Tanah_SimpangMelimau_2_EDIT.mp4` — video kedua tanah Simpang Melimau (63s), guna semula dron d1/d2/d3.
+  Dibuang: penutup pertama yang terhenti ("Okay so mana orang Melaka… Simpang Melimau Melaka") + perbualan dengan jurukamera
+  ("Ada pantai adik? Berapa meter?" / "2 kilometer, tengok pakai drone") — simpan "dan apa yang paling best dia berdekatan
+  dengan pantai" + penutup penuh. Bunyi dengung ~-30dB "Dan…" (fikir) 32.9–35.1s dibuang. Konfigurasi: `tanah_simpang_melimau_2_render.py`.
 - Kalau pengguna kata "masukkan overlay" tanpa beri B-roll: guna B-roll lokasi yang sama dari projek sebelum (semak transkrip lokasi dulu).
 
 Font: Montserrat, Libre Caslon Text, Archivo Expanded, Bebas Neue (OFL) dalam `video-kit/fonts/`.
