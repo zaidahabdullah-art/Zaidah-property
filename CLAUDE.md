@@ -152,6 +152,12 @@ Pengguna sangat tegas: suara & video MESTI sama, tak boleh teregang. Sahkan temp
   (diulang penuh). Gambar pelan lot di TENGAH video (pengguna minta) pada "hanya tinggal 1 lot sahaja". Bahagian loan
   ("boleh buat loan LPPSA dan bank… untuk LPPSA dan loan bank boleh buat loan") DIKEKALKAN penuh (tak pasti ulangan/maksud).
   Guna semula f2/f3/plan.mp4 Chinchin. Konfigurasi: `video-kit/examples/tanah_chinchin_2_render.py`.
+- `Aiman_Tanah_SimpangMelimau_EDIT.mp4` — tanah 10,000 kps MCL (Melaka Customary Land) pertanian, Kampung Simpang Melimau,
+  Melaka, 61s. 3 klip dron DJI baru (d1 simpang jalan & ladang, d2/d3 kampung belakang ladang). Pengguna minta: JANGAN letak
+  overlay semasa dia tunjuk orang kampung lalu naik motor (sumber 6.5–12.6s) — overlay hanya selepas itu.
+  Dibuang: "Terima kasih…" halusinasi dalam senyap 16–22s, "mencari tanah dekat Melimau, Melimau mana bu?" + jawapan jurukamera
+  (simpan "mencari tanah dekat Kampung Simpang Melimau"). Konfigurasi: `video-kit/examples/tanah_simpang_melimau_render.py`.
+  Nota: "MCL" yang Whisper dengar dalam video tanah Melaka = Melaka Customary Land (betul, bukan salah sebut).
 - Kalau pengguna kata "masukkan overlay" tanpa beri B-roll: guna B-roll lokasi yang sama dari projek sebelum (semak transkrip lokasi dulu).
 
 Font: Montserrat, Libre Caslon Text, Archivo Expanded, Bebas Neue (OFL) dalam `video-kit/fonts/`.
