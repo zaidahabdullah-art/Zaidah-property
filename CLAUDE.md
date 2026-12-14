@@ -162,6 +162,10 @@ Pengguna sangat tegas: suara & video MESTI sama, tak boleh teregang. Sahkan temp
   Dibuang: penutup pertama yang terhenti ("Okay so mana orang Melaka… Simpang Melimau Melaka") + perbualan dengan jurukamera
   ("Ada pantai adik? Berapa meter?" / "2 kilometer, tengok pakai drone") — simpan "dan apa yang paling best dia berdekatan
   dengan pantai" + penutup penuh. Bunyi dengung ~-30dB "Dan…" (fikir) 32.9–35.1s dibuang. Konfigurasi: `tanah_simpang_melimau_2_render.py`.
+- `Aiman_Tanah_SimpangMelimau_3_EDIT.mp4` — video ketiga tanah Simpang Melimau (60s), guna semula dron d1/d2/d3.
+  Dibuang: "Apa ayat?" + latihan perlahan + kiraan "2, 3" (0–9.2s), gumam perlahan "berdekatan dengan jalan utama" pertama,
+  "kalau berminat" terhenti sebelum "dan apa yang lagi best… pantai". "Berdekatan dengan jalan utama, jalan utama dalam 100 meter"
+  = cara cakap biasa (DIKEKALKAN). Konfigurasi: `video-kit/examples/tanah_simpang_melimau_3_render.py`.
 - Kalau pengguna kata "masukkan overlay" tanpa beri B-roll: guna B-roll lokasi yang sama dari projek sebelum (semak transkrip lokasi dulu).
 
 Font: Montserrat, Libre Caslon Text, Archivo Expanded, Bebas Neue (OFL) dalam `video-kit/fonts/`.
