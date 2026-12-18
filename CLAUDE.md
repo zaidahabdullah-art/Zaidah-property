@@ -166,6 +166,13 @@ Pengguna sangat tegas: suara & video MESTI sama, tak boleh teregang. Sahkan temp
   Dibuang: "Apa ayat?" + latihan perlahan + kiraan "2, 3" (0–9.2s), gumam perlahan "berdekatan dengan jalan utama" pertama,
   "kalau berminat" terhenti sebelum "dan apa yang lagi best… pantai". "Berdekatan dengan jalan utama, jalan utama dalam 100 meter"
   = cara cakap biasa (DIKEKALKAN). Konfigurasi: `video-kit/examples/tanah_simpang_melimau_3_render.py`.
+- `Aiman_Rumah_TamanMelakaPerdana_Ads45_EDIT.mp4` — IKLAN FACEBOOK 45s (pengguna minta "45 saat sahaja… yang penting saja",
+  nampak profesional). Rumah teres setingkat intermediate 4 bilik 20x60, Taman Melaka Perdana, Alor Gajah. Sumber 129s dipilih
+  jadi 42.9s cakap + END CARD 2.4s (xfade 0.4s): latar bingkai akhir kabur+gelap, pil "RUMAH TERES 4 BILIK", "PM" kuning /
+  "AIMAN" putih besar, CTA "Semak kelayakan anda hari ini.", harga & lokasi. Dibuang (pengguna minta / tak penting): pecah batu,
+  tembok & pagar/autogate depan, gerai, "Orang Melayu memang untung…", bahagian sasaran pembeli, belakang tabir.
+  "seribu dua ke seribu tiga" = RM1,200–RM1,300 sebulan. B-roll dalaman (b2) pada 20x60 & "4 bilik… tandas". Bunyi hanya overlay.
+  Konfigurasi: `video-kit/examples/rumah_taman_melaka_perdana_ads_render.py` (+ `_endcard.py`, `_keep.json`, `_tr.json`).
 - Kalau pengguna kata "masukkan overlay" tanpa beri B-roll: guna B-roll lokasi yang sama dari projek sebelum (semak transkrip lokasi dulu).
 
 Font: Montserrat, Libre Caslon Text, Archivo Expanded, Bebas Neue (OFL) dalam `video-kit/fonts/`.
