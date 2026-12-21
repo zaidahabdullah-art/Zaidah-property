@@ -183,6 +183,14 @@ kemudian buang kelewatan 476 sampel (`atrim=start_sample=476,asetpts=N/SR/TB,apa
   NOISE REDUCTION: RNNoise `arnndn=m=video-kit/models/sh.rnnn:mix=0.9` (+highpass 80) → hingar -45→-60dB, suara kekal.
   ⚠️ arnndn LEWAT 476 sampel (48k) → `atrim=start_sample=476` + apad ke panjang asal, sahkan lag 0 (sync).
   Konfigurasi: `video-kit/examples/rumah_taman_melaka_perdana_full_render.py` (+ `_keep.json`; tr.json sama dengan versi ads).
+- `Aiman_Rumah_AlorGajah_Walkthrough_EDIT.mp4` — walkthrough rumah sama (car porch → living → bilik → bilik air → dapur), 107s
+  (104.7s cakap + end card WhatsApp). Pengguna: "yang penting dalam video waktu saya bercakap sahaja" → jalan senyap dibuang.
+  Keep dibina dari PULAU CAKAP (`rumah_alor_gajah_walkthrough_mkkeep.py`: tenaga > -32dB DAN dalam ±0.25s perkataan Whisper,
+  gabung jeda < 0.30s, -0.08s/+0.12s) + julat dikecualikan: "Dengan bulanan seribu ke seri…" tersangkut (0–3.62),
+  kiraan jurukamera "2, 3" sebelum "Sekarang" (48–50.70), "Kawasan belah kiri, saya tengok tu je, ok" (88.6–96.88),
+  "Gaji bersih RM2,600 dah pun layak bersih" pertama (127.52–132.22; "seribu tiga" habis pada 127.50).
+  "Okey" Aiman sendiri sebelum ayat DIKEKALKAN. Overlay guna semula b2/b3 Taman Melaka Perdana. RNNoise seperti 5b.
+  Konfigurasi: `video-kit/examples/rumah_alor_gajah_walkthrough_render.py` (+ `_keep.json`, `_tr.json`).
 - Kalau pengguna kata "masukkan overlay" tanpa beri B-roll: guna B-roll lokasi yang sama dari projek sebelum (semak transkrip lokasi dulu).
 
 Font: Montserrat, Libre Caslon Text, Archivo Expanded, Bebas Neue (OFL) dalam `video-kit/fonts/`.
