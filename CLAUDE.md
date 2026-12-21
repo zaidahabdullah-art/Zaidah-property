@@ -76,6 +76,9 @@ Pengguna sangat tegas: suara & video MESTI sama, tak boleh teregang. Sahkan temp
 - Setiap titik potong: semak profil tenaga ±0.4s; hujung perkataan (bunyi 's', 'h' lembut) mesti habis —
   hujung segmen hanya bila tenaga < -30dB. Lepas render, transkrip semula audio akhir (tanpa VAD) dan pastikan setiap ayat lengkap.
 
+**5b. Reduce noise (bila diminta)**: RNNoise `highpass=f=80,arnndn=m=video-kit/models/sh.rnnn:mix=0.9` pada main_audio.wav,
+kemudian buang kelewatan 476 sampel (`atrim=start_sample=476,asetpts=N/SR/TB,apad=whole_len=<asal>`) — semak lag = 0.
+
 **6. Output**: MP4 H.264 1080×1920 30fps, AAC 192k, 2-pass, **≤ 80 MB** (kira bitrate ikut tempoh),
 `-movflags +faststart`. Hantar dengan SendUserFile (attach) supaya pengguna boleh muat turun, dan commit ke repo.
 
@@ -173,6 +176,13 @@ Pengguna sangat tegas: suara & video MESTI sama, tak boleh teregang. Sahkan temp
   tembok & pagar/autogate depan, gerai, "Orang Melayu memang untung…", bahagian sasaran pembeli, belakang tabir.
   "seribu dua ke seribu tiga" = RM1,200–RM1,300 sebulan. B-roll dalaman (b2) pada 20x60 & "4 bilik… tandas". Bunyi hanya overlay.
   Konfigurasi: `video-kit/examples/rumah_taman_melaka_perdana_ads_render.py` (+ `_endcard.py`, `_keep.json`, `_tr.json`).
+- `Aiman_Rumah_TamanMelakaPerdana_Full_EDIT.mp4` — versi PENUH TikTok rumah yang sama (78s = 75.4s cakap + end card 3s dengan
+  pil kuning "WHATSAPP / CALL 011-2372 7292"). Semua cakap Aiman dikekalkan (termasuk gerai, tembok/autogate, sasaran pembeli);
+  dibuang hanya belakang tabir ("Ha? … tapi dia rekod lah", "Lagi ayat apa?", kiraan 1-2-3, "dongak sikit Ibu", "Asal Ibu buat
+  empat tau?") + percubaan terhenti "Rumah berdekatan dengan banyak". 12 tajuk, 7 overlay (b3 = luar rumah/porch HLG baru).
+  NOISE REDUCTION: RNNoise `arnndn=m=video-kit/models/sh.rnnn:mix=0.9` (+highpass 80) → hingar -45→-60dB, suara kekal.
+  ⚠️ arnndn LEWAT 476 sampel (48k) → `atrim=start_sample=476` + apad ke panjang asal, sahkan lag 0 (sync).
+  Konfigurasi: `video-kit/examples/rumah_taman_melaka_perdana_full_render.py` (+ `_keep.json`; tr.json sama dengan versi ads).
 - Kalau pengguna kata "masukkan overlay" tanpa beri B-roll: guna B-roll lokasi yang sama dari projek sebelum (semak transkrip lokasi dulu).
 
 Font: Montserrat, Libre Caslon Text, Archivo Expanded, Bebas Neue (OFL) dalam `video-kit/fonts/`.
