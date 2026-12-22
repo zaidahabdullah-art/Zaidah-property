@@ -50,7 +50,7 @@ for i,w in enumerate(mw):
 # ---- Tajuk SOFT REVEAL kuning + TICKER promosi (gaya terkini) ----
 import title_soft as TS, ticker as TK
 def HTOK(acc,rest): return [(w,True) for w in acc.split()]+[(w,False) for w in rest.split()]
-TT=[(3.74,'Tanah Lot','Bangunan','Klebang Kecil, Melaka.'),
+TT=[(0.0,'Tanah Lot','Bangunan','Klebang Kecil, Melaka.'),
     (8.64,'4 Lot','Sahaja','Tanah jenis bangunan.'),
     (11.80,'Dah Ada','Perumahan','Keliling semua dah ada rumah.'),
     (19.12,'Jalan','& TNB Siap','Jalan, longkang & tiang TNB dah ada.'),
