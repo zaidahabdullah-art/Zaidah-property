@@ -204,6 +204,11 @@ kemudian buang kelewatan 476 sampel (`atrim=start_sample=476,asetpts=N/SR/TB,apa
   simpan versi penuh "…RM152,000 sehingga RM162,000 sahaja") & "Apa yang lagi best, rumah" salah sebut (40.40–42.48).
   "Boleh PM Aiman tengah bandar Melaka…" + "Boleh PM Aiman, Aiman akan bagi detail…" DIKEKALKAN kedua-dua (tak pasti ulangan).
   Konfigurasi: `video-kit/examples/tanah_klebang_kecil_2_render.py`.
+- `Aiman_Tanah_KlebangKecil_3_EDIT.mp4` — video ketiga tanah Klebang Kecil (64s = 61s + end card). Pengguna: "mula daripada
+  yang saya terus cakap, yang tersekat depan tu cut" → buang "Tanah… (jeda 1s) dekat Kelebang Melaka" (0–3.74), mula pada
+  "Dekat Klebang Kecil Melaka, adakah tanah jenis bangunan? Ada, Aiman ada". Dibuang juga "sebelum sampai dekat TAMAN ni"
+  salah sebut (14.28–16.46; simpan "…dekat TANAH ni"). Whisper halusinasi "Terima kasih kerana menonton" pada "Aiman ada".
+  Guna semula d2/d3/plan.mov + shutter. Konfigurasi: `video-kit/examples/tanah_klebang_kecil_3_render.py`.
 - Kalau pengguna kata "masukkan overlay" tanpa beri B-roll: guna B-roll lokasi yang sama dari projek sebelum (semak transkrip lokasi dulu).
 
 Font: Montserrat, Libre Caslon Text, Archivo Expanded, Bebas Neue (OFL) dalam `video-kit/fonts/`.
