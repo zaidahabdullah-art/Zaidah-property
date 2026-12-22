@@ -199,6 +199,11 @@ kemudian buang kelewatan 476 sampel (`atrim=start_sample=476,asetpts=N/SR/TB,apa
   "ada 4 lot sahaja… RM152,000". Dron d3 (kejiranan) pada "dah ada rumah taman / lot bungalow" & "orang luar Melaka… 4 lot";
   d2 (tanah & jalan) pada "bebas banjir, hot area". "Encore Kelebang" (kedai?) tak pasti → tak ditulis dalam tajuk.
   "roundabout Melaka" memang dalam sumber. Konfigurasi: `video-kit/examples/tanah_klebang_kecil_render.py`.
+- `Aiman_Tanah_KlebangKecil_2_EDIT.mp4` — video kedua tanah Klebang Kecil (66s = 63s + end card). Guna semula d2/d3/plan.mov
+  & bunyi shutter (gain 0.5), overlay 5–8s. Dibuang: 2 percubaan "Harga adalah daripada… / harga adalah RM152…" (23.06–27.86,
+  simpan versi penuh "…RM152,000 sehingga RM162,000 sahaja") & "Apa yang lagi best, rumah" salah sebut (40.40–42.48).
+  "Boleh PM Aiman tengah bandar Melaka…" + "Boleh PM Aiman, Aiman akan bagi detail…" DIKEKALKAN kedua-dua (tak pasti ulangan).
+  Konfigurasi: `video-kit/examples/tanah_klebang_kecil_2_render.py`.
 - Kalau pengguna kata "masukkan overlay" tanpa beri B-roll: guna B-roll lokasi yang sama dari projek sebelum (semak transkrip lokasi dulu).
 
 Font: Montserrat, Libre Caslon Text, Archivo Expanded, Bebas Neue (OFL) dalam `video-kit/fonts/`.
