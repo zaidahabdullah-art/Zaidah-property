@@ -191,6 +191,14 @@ kemudian buang kelewatan 476 sampel (`atrim=start_sample=476,asetpts=N/SR/TB,apa
   "Gaji bersih RM2,600 dah pun layak bersih" pertama (127.52–132.22; "seribu tiga" habis pada 127.50).
   "Okey" Aiman sendiri sebelum ayat DIKEKALKAN. Overlay guna semula b2/b3 Taman Melaka Perdana. RNNoise seperti 5b.
   Konfigurasi: `video-kit/examples/rumah_alor_gajah_walkthrough_render.py` (+ `_keep.json`, `_tr.json`).
+- `Aiman_Tanah_KlebangKecil_EDIT.mp4` — tanah lot jenis bangunan (4 lot, MCL), Klebang Kecil, Melaka, 77s (74.2s + end card).
+  4 lot 4,600 kps RM152,000 → terbesar 5,000 kps RM162,000; masuk dari Taman Klebang Jaya. Rakaman padat tanpa ulangan
+  (hanya jeda kecil dipotong; `video-kit/mkkeep_islands.py` TH=-30). Pengguna minta: overlay 5–10s setiap satu & bunyi
+  overlay = SHUTTER kamera (`sfx/shutter.wav`, gain 0.5) — tukar dari smart_glass untuk video ini. Gambar pelan lot 1–4
+  (`examples/tanah_klebang_kecil_pelan.png`) → plan.mov zoom perlahan 9s (scale=-2:3840,crop=2160:3840,zoompan) pada
+  "ada 4 lot sahaja… RM152,000". Dron d3 (kejiranan) pada "dah ada rumah taman / lot bungalow" & "orang luar Melaka… 4 lot";
+  d2 (tanah & jalan) pada "bebas banjir, hot area". "Encore Kelebang" (kedai?) tak pasti → tak ditulis dalam tajuk.
+  "roundabout Melaka" memang dalam sumber. Konfigurasi: `video-kit/examples/tanah_klebang_kecil_render.py`.
 - Kalau pengguna kata "masukkan overlay" tanpa beri B-roll: guna B-roll lokasi yang sama dari projek sebelum (semak transkrip lokasi dulu).
 
 Font: Montserrat, Libre Caslon Text, Archivo Expanded, Bebas Neue (OFL) dalam `video-kit/fonts/`.
