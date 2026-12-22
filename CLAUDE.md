@@ -210,6 +210,11 @@ kemudian buang kelewatan 476 sampel (`atrim=start_sample=476,asetpts=N/SR/TB,apa
   (0–0.80) & jeda 1s selepas "Tanah" dibuang. PENGAJARAN: "tersekat" = buang jeda/gap sahaja, JANGAN buang ayat. Dibuang juga "sebelum sampai dekat TAMAN ni"
   salah sebut (14.28–16.46; simpan "…dekat TANAH ni"). Whisper halusinasi "Terima kasih kerana menonton" pada "Aiman ada".
   Guna semula d2/d3/plan.mov + shutter. Konfigurasi: `video-kit/examples/tanah_klebang_kecil_3_render.py`.
+- `Aiman_Rumah_MayangLestari_Jasin_EDIT.mp4` — walkthrough rumah teres setingkat intermediate FULLY FURNISHED, Mayang Lestari,
+  Jasin, Melaka (120s = 117.5s + end card). Pengguna: "tanpa overlay, cuma cut gap / awkward pauses sahaja" → tiada ayat dibuang
+  (rakaman lancar tanpa ulangan); keep = pulau cakap TH=-32 (hingar rendah ~-60dB), 29 segmen; jalan senyap 21–23s & 75–78s dibuang.
+  15 tajuk ikut bilik (ruang tamu, makan, bilik 1–3, bilik air mozek, dapur, dobi), "gaji RM2,600 bersih", full loan.
+  "mozak" = MOZEK. Konfigurasi: `video-kit/examples/rumah_mayang_lestari_jasin_render.py`.
 - Kalau pengguna kata "masukkan overlay" tanpa beri B-roll: guna B-roll lokasi yang sama dari projek sebelum (semak transkrip lokasi dulu).
 
 Font: Montserrat, Libre Caslon Text, Archivo Expanded, Bebas Neue (OFL) dalam `video-kit/fonts/`.
