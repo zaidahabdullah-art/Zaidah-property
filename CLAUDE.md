@@ -221,6 +221,15 @@ kemudian buang kelewatan 476 sampel (`atrim=start_sample=476,asetpts=N/SR/TB,apa
   d1 (tanah & jalan) 10s pada "tanah dia… 2 ekar tepat MCL", d2 (perumahan) 10s pada "belah belakang saya semua ada rumah…
   bebas banjir". Gambar udara sempadan biru (`examples/tanah_paya_mengkuang_pelan.png`) → plan.mov zoom 8.4s pada "bukaan 130 kaki,
   panjang 650 kaki". Bunyi shutter (gain 0.5). Konfigurasi: `video-kit/examples/tanah_paya_mengkuang_render.py`.
+- `Aiman_Tanah_PayaMengkuang_BukitRambai_2_EDIT.mp4` — video kedua tanah 2 ekar Paya Mengkuang (75s = 72.2s + end card).
+  Pengguna minta REDUCE NOISE angin & "speaker pecah" → rantai kuat: highpass 110Hz ×2 + adeclick + arnndn mix 1.0 + afftdn nr12
+  (lewat JUMLAH 1679 sampel, bukan 476 — sahkan lag dengan cross-corr berbanding orig yang di-highpass sama). Angin 0–80Hz -9→-39dB.
+  ⚠️ 0–5.6s suara Aiman ("Jalan dah ada, jalan betah dah ada") tenggelam dalam angin → RNNoise penuh MEMADAMKANNYA (-45dB);
+  guna rantai lembut (highpass 250 ×2, arnndn mix 0.6, afftdn nr20) untuk bahagian itu + crossfade. Semak tenaga orig vs denoise!
+  Skrip: `examples/tanah_paya_mengkuang_2_audio.sh`. Dibuang: "ok, sekejap" belakang tabir (21.70–24.30) & permulaan terhenti
+  "Sekolah menengah, sekolah rendah, dan dekat pun" (49.45–52.85; versi penuh selepas "kalau nak cerita tentang kemudahan").
+  "Tanah rata… Tanah rata" perlahan DIKEKALKAN. Dron baru d3 (tanah + rumah) + d1/d2/plan.mov video pertama; setiap dron 10s,
+  pelan 8s, jarak ≥2s antara overlay (jangan bersambung). Konfigurasi: `video-kit/examples/tanah_paya_mengkuang_2_render.py`.
 - Kalau pengguna kata "masukkan overlay" tanpa beri B-roll: guna B-roll lokasi yang sama dari projek sebelum (semak transkrip lokasi dulu).
 
 Font: Montserrat, Libre Caslon Text, Archivo Expanded, Bebas Neue (OFL) dalam `video-kit/fonts/`.
