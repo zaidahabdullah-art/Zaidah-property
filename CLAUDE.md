@@ -215,6 +215,12 @@ kemudian buang kelewatan 476 sampel (`atrim=start_sample=476,asetpts=N/SR/TB,apa
   (rakaman lancar tanpa ulangan); keep = pulau cakap TH=-32 (hingar rendah ~-60dB), 29 segmen; jalan senyap 21–23s & 75–78s dibuang.
   15 tajuk ikut bilik (ruang tamu, makan, bilik 1–3, bilik air mozek, dapur, dobi), "gaji RM2,600 bersih", full loan.
   "mozak" = MOZEK. Konfigurasi: `video-kit/examples/rumah_mayang_lestari_jasin_render.py`.
+- `Aiman_Tanah_PayaMengkuang_BukitRambai_EDIT.mp4` — tanah 2 ekar tepi jalan MCL, geran satu nama, zoning perumahan,
+  bukaan 130 kaki × 650 kaki, RM530,000 net, Paya Mengkuang, Bukit Rambai, Melaka (81s = 78.4s + end card). Rakaman lancar,
+  tiada ayat dibuang (hanya jeda; "So Aiman ada, so Aiman berada…" dikekalkan). Pengguna minta "setiap video drone 10 saat":
+  d1 (tanah & jalan) 10s pada "tanah dia… 2 ekar tepat MCL", d2 (perumahan) 10s pada "belah belakang saya semua ada rumah…
+  bebas banjir". Gambar udara sempadan biru (`examples/tanah_paya_mengkuang_pelan.png`) → plan.mov zoom 8.4s pada "bukaan 130 kaki,
+  panjang 650 kaki". Bunyi shutter (gain 0.5). Konfigurasi: `video-kit/examples/tanah_paya_mengkuang_render.py`.
 - Kalau pengguna kata "masukkan overlay" tanpa beri B-roll: guna B-roll lokasi yang sama dari projek sebelum (semak transkrip lokasi dulu).
 
 Font: Montserrat, Libre Caslon Text, Archivo Expanded, Bebas Neue (OFL) dalam `video-kit/fonts/`.
