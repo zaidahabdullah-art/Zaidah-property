@@ -230,6 +230,11 @@ kemudian buang kelewatan 476 sampel (`atrim=start_sample=476,asetpts=N/SR/TB,apa
   "Sekolah menengah, sekolah rendah, dan dekat pun" (49.45–52.85; versi penuh selepas "kalau nak cerita tentang kemudahan").
   "Tanah rata… Tanah rata" perlahan DIKEKALKAN. Dron baru d3 (tanah + rumah) + d1/d2/plan.mov video pertama; setiap dron 10s,
   pelan 8s, jarak ≥2s antara overlay (jangan bersambung). Konfigurasi: `video-kit/examples/tanah_paya_mengkuang_2_render.py`.
+- `Aiman_Tanah_PayaMengkuang_BukitRambai_3_EDIT.mp4` — video ketiga tanah 2 ekar Paya Mengkuang (72s = 69s + end card).
+  Angin kuat lagi → rantai kuat video 2 (`tanah_paya_mengkuang_2_audio.sh`, strong sahaja; semakan tenaga orig vs denoise
+  setiap 0.5s: tiada suara dipadam). Rakaman lancar, tiada ayat dibuang (hanya jeda + senyap 58–63.5s). "Infra semua dah lengkap…
+  infra semua lengkap" & "panjang dan lebar adalah. Lebar dia dulu…" DIKEKALKAN. Guna semula d1/d2/d3/plan.mov (dron ~10s,
+  pelan 9s, jarak ≥2s). Konfigurasi: `video-kit/examples/tanah_paya_mengkuang_3_render.py`.
 - Kalau pengguna kata "masukkan overlay" tanpa beri B-roll: guna B-roll lokasi yang sama dari projek sebelum (semak transkrip lokasi dulu).
 
 Font: Montserrat, Libre Caslon Text, Archivo Expanded, Bebas Neue (OFL) dalam `video-kit/fonts/`.
