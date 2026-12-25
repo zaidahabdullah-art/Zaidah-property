@@ -235,6 +235,12 @@ kemudian buang kelewatan 476 sampel (`atrim=start_sample=476,asetpts=N/SR/TB,apa
   setiap 0.5s: tiada suara dipadam). Rakaman lancar, tiada ayat dibuang (hanya jeda + senyap 58–63.5s). "Infra semua dah lengkap…
   infra semua lengkap" & "panjang dan lebar adalah. Lebar dia dulu…" DIKEKALKAN. Guna semula d1/d2/d3/plan.mov (dron ~10s,
   pelan 9s, jarak ≥2s). Konfigurasi: `video-kit/examples/tanah_paya_mengkuang_3_render.py`.
+- `Aiman_Tanah_TamanKelemak_3_EDIT.mp4` — tanah jenis bangunan FREEHOLD 10,000 kps, semua bangsa, depan blok Taman Kelemak
+  Perdana, Alor Gajah (57s = 54s + end card). Main 1080×1920 HLG (tiada rotasi). Tiada angin → RNNoise biasa (5b), lag 3 sampel.
+  Rakaman lancar, tiada ayat dibuang ("infra dah ada… longkang dengan infra dah ada" DIKEKALKAN). 2 gambar: MyLot garisan biru
+  (`examples/tanah_taman_kelemak_3_mylot.png`, pada "diukur… lebar belah sini, ke belakang mengecil") & foto dron garisan oren
+  (`_dron_garisan.jpg`, pada "depan blok taman, ini tanah dia") → zoom `scale=2160:3840:force_original_aspect_ratio=increase,crop`.
+  2 dron baru (d1 23s sepanjang taman, d2 8.7s). Shutter. Konfigurasi: `video-kit/examples/tanah_taman_kelemak_3_render.py`.
 - Kalau pengguna kata "masukkan overlay" tanpa beri B-roll: guna B-roll lokasi yang sama dari projek sebelum (semak transkrip lokasi dulu).
 
 Font: Montserrat, Libre Caslon Text, Archivo Expanded, Bebas Neue (OFL) dalam `video-kit/fonts/`.
